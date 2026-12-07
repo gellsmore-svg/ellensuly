@@ -17,6 +17,10 @@ class Settings(BaseSettings):
         "http://127.0.0.1:5173,http://127.0.0.1:8080"
     )
     seed_on_start: bool = True
+    # One local principal and one synthetic scope for the isolated fixture.
+    # Network and organisational authentication stay outside this process.
+    fixture_principal: str = "local-synthetic-principal"
+    fixture_scope: str = "synthetic-delivery-verification"
 
     @property
     def cors_origin_list(self) -> list[str]:

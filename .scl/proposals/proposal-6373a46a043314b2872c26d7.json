@@ -839,13 +839,13 @@
         "description": "Ellensúly SHALL treat a contextual exposure as meeting the minimum completeness constraint only when at least one genuine balancing exposure applies to it. A genuine balance is a contextual adverse exposure of a plausible response, of an alternative, or of inaction, with identifiable grounds and a rationale for why it applies in that context. Automatic adjacency is not a balance. An equal-and-opposite pair is not a balance. A comparison of severity is not a balance. Where an action already makes that exposure relevant, the balance is that action-mediated consequence. Where no such path exists, an explicit relationship may carry the rationale. This requirement does not add an edge type.",
         "status": "proposed",
         "metadata": {
-          "basis": "inferred",
+          "basis": "stated",
           "evidence": [
             "ellensuly-risk-coherence-design:design-work/risk-coherence-iomr/design-basis.md#Owner-confirmed balancing decision",
-            "ellensuly-review-2026-12-07:design-work/risk-coherence-iomr/review-candidates-2026-12-07.md#Genuine balance"
+            "ellensuly-review-2026-12-07:design-work/risk-coherence-iomr/review-candidates-2026-12-07.md#Genuine balance",
+            "ellensuly-owner-acceptance-2026-12-07:design-work/risk-coherence-iomr/owner-acceptance-2026-12-07.md#Resolutions"
           ],
-          "inference": "Inferred candidate from review comment 7488604398. It is not an owner decision. OQ-001 and OQ-003 stay open.",
-          "acceptance": "The fixture's single genuine balance names the response or inaction, the adverse exposure, the grounds and the rationale, and it can satisfy the minimum. An adjacent exposure with no such rationale does not. An equal-and-opposite score does not. The fixture may use an action-mediated consequence, or an explicit relationship where no action path exists. What the owner will accept as genuine stays open in OQ-001 and OQ-003."
+          "acceptance": "The fixture's single genuine balance names the response or inaction, the adverse exposure, the grounds and the rationale, and it can satisfy the minimum. An adjacent exposure with no such rationale does not. An equal-and-opposite score does not. The fixture may use an action-mediated consequence, or an explicit relationship where no action path exists."
         }
       }
     },
@@ -868,12 +868,12 @@
         "description": "Ellensúly SHALL allow an exposure with no balancing exposure to be recorded, and SHALL mark that landscape explicitly incomplete rather than as a completed compliant assessment. The incomplete mark is red. Red names that completeness result and is not a severity, a likelihood, a confidence or an approval. A later genuine balance SHALL leave the earlier incomplete result readable.",
         "status": "proposed",
         "metadata": {
-          "basis": "inferred",
+          "basis": "stated",
           "evidence": [
             "ellensuly-risk-coherence-design:design-work/risk-coherence-iomr/design-basis.md#Owner-confirmed balancing decision",
-            "ellensuly-review-2026-12-07:design-work/risk-coherence-iomr/review-candidates-2026-12-07.md#Incomplete history"
+            "ellensuly-review-2026-12-07:design-work/risk-coherence-iomr/review-candidates-2026-12-07.md#Incomplete history",
+            "ellensuly-owner-acceptance-2026-12-07:design-work/risk-coherence-iomr/owner-acceptance-2026-12-07.md#Resolutions"
           ],
-          "inference": "Inferred candidate from the review's history gap and from the owner's earlier word red for the incomplete mark. The review has not been accepted. The stated balancing decision already requires an explicit incomplete record and forbids treating that record as a completed assessment.",
           "acceptance": "The zero-balance fixture is stored and reported red and incomplete. It is not rejected for being empty, and it is not reported complete. After a later genuine balance is recorded, the earlier incomplete result is still readable. Changing severity does not change the mark."
         }
       }
@@ -897,11 +897,11 @@
         "description": "Ellensúly SHALL NOT invent a risk, a link, a self-link or a numerical cancellation in order to satisfy completeness, and SHALL NOT treat a dummy pair or a forced pairing as a genuine balance.",
         "status": "proposed",
         "metadata": {
-          "basis": "inferred",
+          "basis": "stated",
           "evidence": [
-            "ellensuly-risk-coherence-design:design-work/risk-coherence-iomr/design-basis.md#Owner-confirmed balancing decision"
+            "ellensuly-risk-coherence-design:design-work/risk-coherence-iomr/design-basis.md#Owner-confirmed balancing decision",
+            "ellensuly-owner-acceptance-2026-12-07:design-work/risk-coherence-iomr/owner-acceptance-2026-12-07.md#Resolutions"
           ],
-          "inference": "The owner forbade inventing an edge or a risk to pass validation, and forbade forced pairing and numerical cancellation.",
           "acceptance": "An exposure whose only link is to itself stays incomplete. Recording the exposure does not cause the engine to add a balancing exposure."
         }
       }
@@ -925,11 +925,11 @@
         "description": "Ellensúly SHALL keep completeness status distinct from likelihood, impact, confidence, evidence quality, truth and approval of a decision.",
         "status": "proposed",
         "metadata": {
-          "basis": "inferred",
+          "basis": "stated",
           "evidence": [
-            "ellensuly-risk-coherence-design:design-work/risk-coherence-iomr/design-basis.md#Owner-confirmed balancing decision"
+            "ellensuly-risk-coherence-design:design-work/risk-coherence-iomr/design-basis.md#Owner-confirmed balancing decision",
+            "ellensuly-owner-acceptance-2026-12-07:design-work/risk-coherence-iomr/owner-acceptance-2026-12-07.md#Resolutions"
           ],
-          "inference": "The owner distinguished structural completeness from evidence quality and severity. This requirement checks that those stay separate fields of meaning.",
           "acceptance": "An incomplete exposure can have low severity, and a complete one can have high severity. Changing likelihood does not change completeness."
         }
       }
@@ -981,11 +981,11 @@
         "description": "Ellensúly SHALL allow insufficient understanding of a landscape to be recorded as an epistemic exposure, distinct from the exposure whose balance is missing.",
         "status": "proposed",
         "metadata": {
-          "basis": "inferred",
+          "basis": "stated",
           "evidence": [
-            "ellensuly-risk-coherence-design:design-work/risk-coherence-iomr/design-basis.md#Owner-confirmed balancing decision"
+            "ellensuly-risk-coherence-design:design-work/risk-coherence-iomr/design-basis.md#Owner-confirmed balancing decision",
+            "ellensuly-owner-acceptance-2026-12-07:design-work/risk-coherence-iomr/owner-acceptance-2026-12-07.md#Resolutions"
           ],
-          "inference": "The owner said absence of understanding is itself an epistemic risk. Recording it as its own exposure keeps it from replacing the original exposure.",
           "acceptance": "The fixture can show the original exposure and a separate epistemic exposure at the same time."
         }
       }
@@ -1009,12 +1009,12 @@
         "description": "Ellensúly SHALL record an investigation as an action and its uncertain adverse consequences as exposures. The effort itself is not the risk. The decision to investigate belongs to the decision-maker or an authorised consumer. Ellensúly records the trade-off and does not decide that the investigation is pertinent.",
         "status": "proposed",
         "metadata": {
-          "basis": "inferred",
+          "basis": "stated",
           "evidence": [
             "ellensuly-risk-coherence-design:design-work/risk-coherence-iomr/design-basis.md#Owner-confirmed balancing decision",
-            "ellensuly-review-2026-12-07:design-work/risk-coherence-iomr/review-candidates-2026-12-07.md#Who investigates"
+            "ellensuly-review-2026-12-07:design-work/risk-coherence-iomr/review-candidates-2026-12-07.md#Who investigates",
+            "ellensuly-owner-acceptance-2026-12-07:design-work/risk-coherence-iomr/owner-acceptance-2026-12-07.md#Resolutions"
           ],
-          "inference": "Inferred candidate from review comment 7488604398. OQ-004 stays open because the owner has not accepted who decides.",
           "acceptance": "An investigation action links to a delay or opportunity-cost exposure. The action is not stored as that exposure. The requirement does not decide whether the investigation is pertinent. No fixture result treats the engine as having chosen to investigate."
         }
       }
@@ -1038,11 +1038,11 @@
         "description": "Ellensúly SHALL NOT treat an epistemic exposure, or a risk of investigating, as satisfying the original exposure's balancing requirement.",
         "status": "proposed",
         "metadata": {
-          "basis": "inferred",
+          "basis": "stated",
           "evidence": [
-            "ellensuly-risk-coherence-design:design-work/risk-coherence-iomr/design-basis.md#Owner-confirmed balancing decision"
+            "ellensuly-risk-coherence-design:design-work/risk-coherence-iomr/design-basis.md#Owner-confirmed balancing decision",
+            "ellensuly-owner-acceptance-2026-12-07:design-work/risk-coherence-iomr/owner-acceptance-2026-12-07.md#Resolutions"
           ],
-          "inference": "The owner said the epistemic risk and the cost of investigation do not establish that the original balancing requirement is satisfied.",
           "acceptance": "After those records exist, the original exposure remains incomplete until a genuine applicable balancing relation is added."
         }
       }
@@ -1066,11 +1066,11 @@
         "description": "Ellensúly SHALL NOT automatically create further risks about missing risks in order to fill a completeness gap.",
         "status": "proposed",
         "metadata": {
-          "basis": "inferred",
+          "basis": "stated",
           "evidence": [
-            "ellensuly-risk-coherence-design:design-work/risk-coherence-iomr/design-basis.md#Owner-confirmed balancing decision"
+            "ellensuly-risk-coherence-design:design-work/risk-coherence-iomr/design-basis.md#Owner-confirmed balancing decision",
+            "ellensuly-owner-acceptance-2026-12-07:design-work/risk-coherence-iomr/owner-acceptance-2026-12-07.md#Resolutions"
           ],
-          "inference": "The owner said not to recursively create endless meta-risks. The engine therefore does not mint the next one when a gap remains.",
           "acceptance": "Recording one epistemic exposure does not cause another epistemic exposure to appear."
         }
       }
@@ -1094,11 +1094,11 @@
         "description": "Ellensúly SHALL keep one contextual identity for a repeated candidate with the same grounds, and SHALL apply revised grounds to that identity rather than create a second exposure.",
         "status": "proposed",
         "metadata": {
-          "basis": "inferred",
+          "basis": "stated",
           "evidence": [
-            "ellensuly-risk-coherence-design:design-work/risk-coherence-iomr/design-basis.md#Candidate submission boundary"
+            "ellensuly-risk-coherence-design:design-work/risk-coherence-iomr/design-basis.md#Candidate submission boundary",
+            "ellensuly-owner-acceptance-2026-12-07:design-work/risk-coherence-iomr/owner-acceptance-2026-12-07.md#Resolutions"
           ],
-          "inference": "Issue #8 requires idempotency and a stable contextual identity, including an update when the grounds change. The acceptance is the smallest check of that rule.",
           "acceptance": "The fixture submits the same candidate twice and still has one identity, then revises the grounds and still has one identity carrying the new grounds."
         }
       }
@@ -1122,11 +1122,11 @@
         "description": "Ellensúly SHALL NOT invent likelihood or impact for a candidate that arrived without them.",
         "status": "proposed",
         "metadata": {
-          "basis": "inferred",
+          "basis": "stated",
           "evidence": [
-            "ellensuly-risk-coherence-design:design-work/risk-coherence-iomr/design-basis.md#Candidate submission boundary"
+            "ellensuly-risk-coherence-design:design-work/risk-coherence-iomr/design-basis.md#Candidate submission boundary",
+            "ellensuly-owner-acceptance-2026-12-07:design-work/risk-coherence-iomr/owner-acceptance-2026-12-07.md#Resolutions"
           ],
-          "inference": "Issue #8 says the engine does not invent probabilities. Leaving the axes empty is the direct acceptance of that rule.",
           "acceptance": "A candidate submitted with grounds and no likelihood is stored without a likelihood. Giving it an assessment is a separate act."
         }
       }
@@ -1150,12 +1150,12 @@
         "description": "Ellensúly SHALL check authority before derivation or disclosure on landscape reads, comparisons, completeness, epistemic records and candidate submission. A refusal SHALL NOT reveal whether the requested graph, exposure, source or candidate exists.",
         "status": "proposed",
         "metadata": {
-          "basis": "inferred",
+          "basis": "stated",
           "evidence": [
             "ellensuly-risk-coherence-design:design-work/risk-coherence-iomr/design-basis.md#Candidate submission boundary",
-            "ellensuly-review-2026-12-07:design-work/risk-coherence-iomr/review-candidates-2026-12-07.md#Local fixture principal"
+            "ellensuly-review-2026-12-07:design-work/risk-coherence-iomr/review-candidates-2026-12-07.md#Local fixture principal",
+            "ellensuly-owner-acceptance-2026-12-07:design-work/risk-coherence-iomr/owner-acceptance-2026-12-07.md#Resolutions"
           ],
-          "inference": "Inferred candidate that the non-disclosing denial covers the landscape operations, not only submission. Not an owner decision. OQ-005 stays open for anything beyond the local fixture.",
           "acceptance": "A caller without the fixture grant, for each of those operations, receives a refusal that does not distinguish a missing target from a forbidden one. No candidate is stored on the refused submission."
         }
       }
@@ -1179,11 +1179,11 @@
         "description": "Ellensúly SHALL keep a submitted candidate tentative until a decision-maker assesses it, and SHALL NOT treat the submission as approval to publish the risk or to carry out an action.",
         "status": "proposed",
         "metadata": {
-          "basis": "inferred",
+          "basis": "stated",
           "evidence": [
-            "ellensuly-risk-coherence-design:design-work/risk-coherence-iomr/design-basis.md#Candidate submission boundary"
+            "ellensuly-risk-coherence-design:design-work/risk-coherence-iomr/design-basis.md#Candidate submission boundary",
+            "ellensuly-owner-acceptance-2026-12-07:design-work/risk-coherence-iomr/owner-acceptance-2026-12-07.md#Resolutions"
           ],
-          "inference": "Issue #8 separates cognition, and a candidate submission, from permission to publish or to execute a treatment.",
           "acceptance": "After a successful submission the candidate is tentative, no action is selected or implemented, and no treatment runs."
         }
       }
@@ -1361,15 +1361,15 @@
       "question": {
         "ID": "OQ-001",
         "Question": "Does the owner accept the staged candidate that a genuine balance is a contextual adverse exposure of a plausible response, alternative or inaction, with grounds and a rationale, action-mediated where a path already exists, and an explicit relationship only where it does not?",
-        "Context": "Review comment 7488604398. The wording is staged on requirement-at-least-one-genuine-balance and is not an owner decision. No new edge type is proposed. The fixture may still show which form is warranted.",
+        "Context": "PR #9 comment 7489586944 accepts this direction. The proposal stays unapproved.",
         "Raised by": "initial modelling tranche",
         "Date raised": "2026-12-07",
-        "Status": "open",
+        "Status": "resolved",
         "Risk Level": "High",
         "Owner": "product owner",
         "Blocks": "requirement-at-least-one-genuine-balance",
-        "Resolution": "unresolved",
-        "Evidence": "ellensuly-review-2026-12-07:design-work/risk-coherence-iomr/review-candidates-2026-12-07.md#Genuine balance"
+        "Resolution": "A genuine balance is a contextual adverse exposure of a plausible response, alternative, or inaction, with grounds and a rationale. An existing action path carries it; otherwise an explicit existing relationship does. No new edge type is added.",
+        "Evidence": "ellensuly-owner-acceptance-2026-12-07:design-work/risk-coherence-iomr/owner-acceptance-2026-12-07.md#Resolutions"
       }
     },
     {
@@ -1377,15 +1377,15 @@
       "question": {
         "ID": "OQ-002",
         "Question": "How should an epistemic exposure be represented so the original gap stays visible without automatic recursive meta-risks?",
-        "Context": "The representation of an epistemic exposure is still open. An inferred candidate now says the earlier incomplete result stays readable after a later genuine balance. That history sentence is not an owner decision.",
+        "Context": "PR #9 comment 7489586944 accepts this direction. The proposal stays unapproved.",
         "Raised by": "initial modelling tranche",
         "Date raised": "2026-12-07",
-        "Status": "open",
+        "Status": "resolved",
         "Risk Level": "High",
         "Owner": "product owner",
         "Blocks": "requirement-no-automatic-meta-risks",
-        "Resolution": "unresolved",
-        "Evidence": "ellensuly-review-2026-12-07:design-work/risk-coherence-iomr/review-candidates-2026-12-07.md#Incomplete history"
+        "Resolution": "An epistemic exposure is an ordinary exposure the consumer records explicitly. The same per-exposure minimum applies. It does not satisfy the original exposure. The engine does not mint a further risk because a gap remains. Earlier incomplete snapshots stay readable. Completeness means the minimum understood balance, not exhaustive decision readiness.",
+        "Evidence": "ellensuly-owner-acceptance-2026-12-07:design-work/risk-coherence-iomr/owner-acceptance-2026-12-07.md#Resolutions"
       }
     },
     {
@@ -1393,15 +1393,15 @@
       "question": {
         "ID": "OQ-003",
         "Question": "Does the owner accept that the minimum grounds are an identifiable source and a rationale for relevance, and that adjacency, an equal-and-opposite pair and a severity comparison do not qualify?",
-        "Context": "Staged with OQ-001 as an inferred candidate from the same review. Not accepted. A manufactured or placeholder balance remains forbidden by the stated balancing decision.",
+        "Context": "PR #9 comment 7489586944 accepts this direction. The proposal stays unapproved.",
         "Raised by": "initial modelling tranche",
         "Date raised": "2026-12-07",
-        "Status": "open",
+        "Status": "resolved",
         "Risk Level": "High",
         "Owner": "product owner",
         "Blocks": "requirement-no-manufactured-balance",
-        "Resolution": "unresolved",
-        "Evidence": "ellensuly-review-2026-12-07:design-work/risk-coherence-iomr/review-candidates-2026-12-07.md#Genuine balance"
+        "Resolution": "The minimum grounds are an identifiable source and a rationale for relevance. Adjacency, an equal-and-opposite pair, and a severity comparison do not qualify. A self-link, a dummy pair, and numerical cancellation do not qualify.",
+        "Evidence": "ellensuly-owner-acceptance-2026-12-07:design-work/risk-coherence-iomr/owner-acceptance-2026-12-07.md#Resolutions"
       }
     },
     {
@@ -1409,15 +1409,15 @@
       "question": {
         "ID": "OQ-004",
         "Question": "Does the owner accept that the decision to investigate belongs to the decision-maker or an authorised consumer, while Ellensuly only records the trade-off?",
-        "Context": "Staged on requirement-investigation-cost-is-a-consequence from review comment 7488604398. Not accepted.",
+        "Context": "PR #9 comment 7489586944 accepts this direction. The proposal stays unapproved.",
         "Raised by": "initial modelling tranche",
         "Date raised": "2026-12-07",
-        "Status": "open",
+        "Status": "resolved",
         "Risk Level": "Medium",
         "Owner": "product owner",
         "Blocks": "requirement-investigation-cost-is-a-consequence",
-        "Resolution": "unresolved",
-        "Evidence": "ellensuly-review-2026-12-07:design-work/risk-coherence-iomr/review-candidates-2026-12-07.md#Who investigates"
+        "Resolution": "The decision to investigate belongs to the decision-maker or an authorised consumer. Ellensuly records the trade-off and does not decide pertinence.",
+        "Evidence": "ellensuly-owner-acceptance-2026-12-07:design-work/risk-coherence-iomr/owner-acceptance-2026-12-07.md#Resolutions"
       }
     },
     {
@@ -1425,15 +1425,15 @@
       "question": {
         "ID": "OQ-005",
         "Question": "Beyond the staged local synthetic principal, what access model has to exist before a candidate interface leaves the loopback, single-user API?",
-        "Context": "An inferred candidate limits the first fixture to one configured local principal and an explicit synthetic scope, and extends the non-disclosing denial beyond submission. Network and organisational authentication remain open.",
+        "Context": "Comment 7489586944 accepts the first slice: one configured local principal, one explicit synthetic scope, and a refusal that does not disclose whether the graph, exposure, or candidate exists. Network authentication and organisational authority were not chosen. The wider access model stays open.",
         "Raised by": "initial modelling tranche",
         "Date raised": "2026-12-07",
         "Status": "open",
         "Risk Level": "Medium",
         "Owner": "product owner",
-        "Blocks": "requirement-denial-discloses-nothing, requirement-fixture-local-principal",
-        "Resolution": "unresolved",
-        "Evidence": "ellensuly-review-2026-12-07:design-work/risk-coherence-iomr/review-candidates-2026-12-07.md#Local fixture principal"
+        "Blocks": "beyond-loopback-access",
+        "Resolution": "The first slice is accepted. The access model beyond the loopback single-user API stays unresolved.",
+        "Evidence": "ellensuly-owner-acceptance-2026-12-07:design-work/risk-coherence-iomr/owner-acceptance-2026-12-07.md#Resolutions"
       }
     },
     {
@@ -1453,12 +1453,12 @@
         "description": "The first fixture SHALL use one configured local principal and an explicit synthetic scope. Network authentication and organisational authority are outside this fixture.",
         "status": "proposed",
         "metadata": {
-          "basis": "inferred",
+          "basis": "stated",
           "category": "governance",
           "acceptance": "The fixture configures one local principal and one synthetic scope. A second unconfigured caller is refused. The run does not open a network authentication service.",
-          "inference": "Inferred candidate from review comment 7488604398 for OQ-005. The owner has not accepted this principal. It does not describe production access.",
           "evidence": [
-            "ellensuly-review-2026-12-07:design-work/risk-coherence-iomr/review-candidates-2026-12-07.md#Local fixture principal"
+            "ellensuly-review-2026-12-07:design-work/risk-coherence-iomr/review-candidates-2026-12-07.md#Local fixture principal",
+            "ellensuly-owner-acceptance-2026-12-07:design-work/risk-coherence-iomr/owner-acceptance-2026-12-07.md#Resolutions"
           ]
         }
       }
@@ -1551,6 +1551,14 @@
         "to": "model-record-epistemic-gap",
         "rationale": "The same local principal bounds who may record an epistemic gap in the fixture.",
         "id": "requirement-fixture-local-principal-specifies-model-record-epistemic-gap"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "ellensuly-owner-acceptance-2026-12-07",
+        "path": "design-work/risk-coherence-iomr/owner-acceptance-2026-12-07.md",
+        "ref": "2026-12-07-comment-7489586944"
       }
     }
   ],

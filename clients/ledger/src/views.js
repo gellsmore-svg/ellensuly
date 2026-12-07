@@ -4,6 +4,7 @@ import {
   BANDS,
   SORTS,
   bandOf,
+  completenessMark,
   decisionPoints,
   entity,
   levelName,
@@ -30,6 +31,16 @@ export function chip(exposure, { compact = false } = {}) {
     { title: band ? `L${exposure.likelihood} × I${exposure.impact?.overall} = ${score} (${band}) — a prioritisation lens, not a ratio` : "Not yet assessed" },
     score ?? "–",
     compact ? null : h("span.chip-band", band || "unassessed"),
+  );
+}
+
+export function completenessSpan(exposure) {
+  const mark = completenessMark(exposure);
+  if (!mark) return null;
+  return h(
+    `span.completeness completeness-${mark.tone}`,
+    { title: "Completeness is its own status. This mark is not likelihood, impact, confidence, severity, or approval." },
+    mark.text,
   );
 }
 
@@ -265,6 +276,7 @@ export function alternativesView(app) {
     ),
     h("div.root-assess",
       chip(root),
+      completenessSpan(root),
       h("span.mini", `L${root.likelihood ?? "–"} · I${root.impact?.overall ?? "–"} · P${root.proximity ?? "–"} · V${root.velocity ?? "–"} · C${root.confidence ?? "–"}`),
     ),
   );
@@ -430,7 +442,7 @@ export function registerView(app) {
               h("td.num", i + 1),
               h("td.shift", sort === "score" || !moved ? "" : moved > 0 ? h("span.up", { title: `${moved} places higher than under L × I` }, `▲${moved}`) : h("span.down", { title: `${-moved} places lower than under L × I` }, `▼${-moved}`)),
               h("td.title-cell", nodeRef(app, n, e.risk_title), e.contextual_description ? h("span.context", e.contextual_description) : null),
-              h("td", chip(e)),
+              h("td", chip(e), completenessSpan(e)),
               ...[e.likelihood, e.impact?.overall, e.proximity, e.velocity, e.confidence].map((v) => h("td.num", v ?? "–")),
               h("td.num", m.downstream_risk_count ?? 0),
               h("td.signals", signals.length ? [...new Set(signals)].join(" · ") : ""),
@@ -566,7 +578,7 @@ function exposureInspector(app, n, e) {
       field("In this decision", h("textarea", { rows: 3, onchange: (ev) => patch({ contextual_description: ev.target.value }) }, e.contextual_description)),
     ),
     h("section.insp-section.assess",
-      h("div.assess-top", chip(e), radar(e, { size: 210 })),
+      h("div.assess-top", chip(e), completenessSpan(e), radar(e, { size: 210 })),
       scales.map((sc) => {
         const value = sc === "impact" ? e.impact?.overall : e[sc];
         return scaleRow(app, e, sc, value, (v) =>

@@ -181,6 +181,22 @@ export function levelName(config, scale, value) {
   return config[scale]?.levels?.find((l) => l.value === value)?.name || "";
 }
 
+/**
+ * Completeness is its own mark. It is never the likelihood × impact band.
+ * `red` means the exposure has no genuine balance. `plain` means the minimum is met.
+ */
+export function completenessMark(exposure) {
+  const completeness = exposure?.completeness;
+  if (!completeness || completeness.mark_meaning !== "completeness") return null;
+  if (completeness.mark === "red" || completeness.result === "incomplete") {
+    return { text: "incomplete", tone: "red", meaning: "completeness" };
+  }
+  if (completeness.result === "minimum_met") {
+    return { text: "minimum met", tone: "plain", meaning: "completeness" };
+  }
+  return null;
+}
+
 /** Register sorts. Each one is a different question; none is "the" ranking. */
 export const SORTS = {
   score: {

@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 
 import {
   cascade,
+  completenessMark,
   decisionPoints,
   directReach,
   indexBundle,
@@ -118,4 +119,29 @@ test("layout survives a pure cycle with no in-degree-0 node", () => {
   const result = layout(nodes, edges);
   assert.equal(result.back.size, 1);
   assert.equal(result.positions.size, 3);
+});
+
+test("a red completeness mark stays distinct from a high impact band", () => {
+  const exposure = {
+    likelihood: 5,
+    impact: { overall: 5 },
+    exposure: { score: 25, band: "extreme" },
+    completeness: {
+      result: "incomplete",
+      mark: "red",
+      mark_meaning: "completeness",
+      genuine_balance_count: 0,
+    },
+  };
+  const mark = completenessMark(exposure);
+  assert.deepEqual(mark, { text: "incomplete", tone: "red", meaning: "completeness" });
+  assert.notEqual(mark.tone, exposure.exposure.band);
+  assert.equal(
+    completenessMark({
+      ...exposure,
+      completeness: { result: "minimum_met", mark: "none", mark_meaning: "completeness" },
+    }).tone,
+    "plain",
+  );
+  assert.equal(completenessMark({ exposure: { band: "extreme" } }), null);
 });

@@ -1,0 +1,1379 @@
+{
+  "title": "Ellensuly coherent risk landscape \u2014 initial product model",
+  "expected_revision": "1b7d7a28c7376b3a2204396efb3c50898f415455ca0b85435501856148030015",
+  "origin": "ai-inferred",
+  "author": "Grok",
+  "changes": [
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "ellensuly-risk-coherence-design",
+        "path": "design-work/risk-coherence-iomr/design-basis.md",
+        "ref": "2026-12-07-issue-8-candidate"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "intent-coherent-risk-landscape",
+        "type": "Intent",
+        "name": "Coherent contextual risk landscapes",
+        "description": "Enable independent consumers to develop, inspect and evaluate coherent contextual risk landscapes, including the consequences and counter-risks of alternative responses, so that decisions can be informed without obscuring uncertainty or substituting an engine judgement for the decision-maker's judgement.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "stated",
+          "evidence": [
+            "ellensuly-risk-coherence-design:design-work/risk-coherence-iomr/design-basis.md#Overarching intent"
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "actor-decision-maker",
+        "type": "Actor",
+        "name": "Decision-maker",
+        "description": "The person who inspects a contextual risk landscape and judges which response, if any, to pursue. The engine does not replace that judgement.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "evidence": [
+            "ellensuly-risk-coherence-design:design-work/risk-coherence-iomr/design-basis.md#Overarching intent"
+          ],
+          "inference": "The root intent names the decision-maker's judgement as the point the engine must not replace. The actor is that role, not a named person."
+        }
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "system-ellensuly",
+        "type": "System",
+        "name": "Ellens\u00faly",
+        "description": "The risk-landscape engine. It stores the graph, assessments and completeness status, and it does not select a response or invent a missing balance.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "evidence": [
+            "ellensuly-risk-coherence-design:design-work/risk-coherence-iomr/design-basis.md#Overarching intent"
+          ],
+          "inference": "The product under model is Ellens\u00faly itself, kept independent of any particular consuming system."
+        }
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "system-authorised-consumer",
+        "type": "System",
+        "name": "Authorised consumer",
+        "description": "A consuming system granted authority to submit a tentative exposure candidate. No particular product is required, and submission is not authority to publish or to act.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "evidence": [
+            "ellensuly-risk-coherence-design:design-work/risk-coherence-iomr/design-basis.md#Candidate submission boundary"
+          ],
+          "inference": "Issue #8 allows an authorised consumer to submit candidates. Naming that consumer generically avoids making Abigail part of the product."
+        }
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "intent-contextual-decision-graph",
+        "type": "Intent",
+        "name": "Contextual decision graph",
+        "description": "Preserve a directed decision graph in which a canonical risk, a contextual exposure, an action and a directed consequence stay distinct, including when one exposure is shared or one canonical risk recurs.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "evidence": [
+            "ellensuly-risk-coherence-design:design-work/risk-coherence-iomr/design-basis.md#Contextual decision graph"
+          ],
+          "inference": "Decomposition of the candidate root intent into a reviewable refinement. The wording is inferred from issue #8 and the existing domain documents."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "refines",
+        "from": "intent-contextual-decision-graph",
+        "to": "intent-coherent-risk-landscape",
+        "rationale": "This refinement narrows the root purpose and does not replace it."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "intent-distinct-assessment-lenses",
+        "type": "Intent",
+        "name": "Distinct assessment lenses",
+        "description": "Let likelihood, impact, proximity, velocity, confidence and graph structure inform a decision without any one of them, or a composite of them, standing in for the decision.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "evidence": [
+            "ellensuly-risk-coherence-design:design-work/risk-coherence-iomr/design-basis.md#Distinct assessment lenses"
+          ],
+          "inference": "Decomposition of the candidate root intent into a reviewable refinement. The wording is inferred from issue #8 and the existing domain documents."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "refines",
+        "from": "intent-distinct-assessment-lenses",
+        "to": "intent-coherent-risk-landscape",
+        "rationale": "This refinement narrows the root purpose and does not replace it."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "intent-genuine-balancing-completeness",
+        "type": "Intent",
+        "name": "Genuine balancing completeness",
+        "description": "Treat a contextual landscape as sufficiently understood only when each exposure in scope has at least one genuine applicable balancing exposure, and keep a landscape with none explicitly incomplete.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "evidence": [
+            "ellensuly-risk-coherence-design:design-work/risk-coherence-iomr/design-basis.md#Genuine balancing completeness"
+          ],
+          "inference": "Decomposition of the candidate root intent into a reviewable refinement. The wording is inferred from issue #8 and the existing domain documents."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "refines",
+        "from": "intent-genuine-balancing-completeness",
+        "to": "intent-coherent-risk-landscape",
+        "rationale": "This refinement narrows the root purpose and does not replace it."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "intent-epistemic-incompleteness",
+        "type": "Intent",
+        "name": "Epistemic incompleteness",
+        "description": "Make insufficient understanding visible as its own exposure, and keep an unresolved original balancing gap visible when an investigation and its adverse consequences are recorded.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "evidence": [
+            "ellensuly-risk-coherence-design:design-work/risk-coherence-iomr/design-basis.md#Epistemic incompleteness"
+          ],
+          "inference": "Decomposition of the candidate root intent into a reviewable refinement. The wording is inferred from issue #8 and the existing domain documents."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "refines",
+        "from": "intent-epistemic-incompleteness",
+        "to": "intent-coherent-risk-landscape",
+        "rationale": "This refinement narrows the root purpose and does not replace it."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "intent-authorised-candidate-submission",
+        "type": "Intent",
+        "name": "Authorised candidate submission",
+        "description": "Let an authorised consumer submit and revise a tentative exposure candidate with grounds, without treating that submission as permission to publish a risk or carry out a treatment.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "evidence": [
+            "ellensuly-risk-coherence-design:design-work/risk-coherence-iomr/design-basis.md#Candidate submission boundary"
+          ],
+          "inference": "Decomposition of the candidate root intent into a reviewable refinement. The wording is inferred from issue #8 and the existing domain documents."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "refines",
+        "from": "intent-authorised-candidate-submission",
+        "to": "intent-coherent-risk-landscape",
+        "rationale": "This refinement narrows the root purpose and does not replace it."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "outcome-inspectable-decision-graph",
+        "type": "Outcome",
+        "name": "Inspectable decision graph",
+        "description": "A consumer can inspect one decision context in which canonical risks, contextual exposures, actions and directed consequences remain distinct, including a shared exposure and a repeated canonical risk.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "evidence": [
+            "ellensuly-risk-coherence-design:design-work/risk-coherence-iomr/design-basis.md#Contextual decision graph"
+          ],
+          "inference": "Observable form of the parent refinement, including a measure the first learning slice can exercise. The wording is for review.",
+          "measure": "On the synthetic fixture, one canonical risk can be one shared exposure reached by two branches and can also be two contextual exposures with different assessments, and both choices stay visible. An action remains addressable apart from the edges that use it."
+        }
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "outcome-landscape-comparison",
+        "type": "Outcome",
+        "name": "Landscapes without a winner",
+        "description": "A consumer can compare alternative actions by the landscapes they open, and the engine does not name a winner or collapse those landscapes into one score.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "evidence": [
+            "ellensuly-risk-coherence-design:design-work/risk-coherence-iomr/design-basis.md#Distinct assessment lenses"
+          ],
+          "inference": "Observable form of the parent refinement, including a measure the first learning slice can exercise. The wording is for review.",
+          "measure": "Two alternative actions on one focal exposure are reported as separate landscapes. No result names a best action, sums ordinal scores along a branch, or uses radar area or connectivity as severity."
+        }
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "outcome-explicit-completeness",
+        "type": "Outcome",
+        "name": "Explicit balancing completeness",
+        "description": "A contextual landscape is complete only where each in-scope exposure has at least one genuine applicable balancing exposure. A landscape with none is recorded as incomplete.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "evidence": [
+            "ellensuly-risk-coherence-design:design-work/risk-coherence-iomr/design-basis.md#Genuine balancing completeness"
+          ],
+          "inference": "Observable form of the parent refinement, including a measure the first learning slice can exercise. The wording is for review.",
+          "measure": "The fixture records zero, one, several, a shared node and a cycle. Zero is stored and reported incomplete. One genuine applicable balance can be complete. A share or a cycle does not complete an exposure that still lacks an applicable balance. Completeness is not a likelihood, impact or confidence."
+        }
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "outcome-visible-balancing-gap",
+        "type": "Outcome",
+        "name": "Visible original balancing gap",
+        "description": "An unresolved original balancing gap stays visible when an epistemic exposure and an investigation's adverse consequences are recorded.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "evidence": [
+            "ellensuly-risk-coherence-design:design-work/risk-coherence-iomr/design-basis.md#Epistemic incompleteness"
+          ],
+          "inference": "Observable form of the parent refinement, including a measure the first learning slice can exercise. The wording is for review.",
+          "measure": "After the epistemic exposure and the investigation trade-off are added, the original focal exposure is still incomplete. It meets the minimum only when a later genuine applicable balancing relation is recorded. No further meta-risk appears on its own."
+        }
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "outcome-tentative-candidate",
+        "type": "Outcome",
+        "name": "Tentative candidate, one identity",
+        "description": "An authorised consumer can submit one tentative candidate once, revise its grounds, and be refused without learning whether a denied context exists.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "evidence": [
+            "ellensuly-risk-coherence-design:design-work/risk-coherence-iomr/design-basis.md#First learning slice"
+          ],
+          "inference": "Observable form of the parent refinement, including a measure the first learning slice can exercise. The wording is for review.",
+          "measure": "The same candidate submitted twice yields one identity. Revised grounds update that identity and do not invent likelihood or impact. A denied caller receives a refusal that does not reveal the graph, the exposure or the source, and nothing is stored."
+        }
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "decision-genuine-balancing-minimum",
+        "type": "Decision",
+        "name": "Genuine balancing minimum",
+        "description": "A sufficiently understood contextual risk landscape has at least one genuine balancing risk. An unbalanced risk may be recorded only as explicitly incomplete, never as a completed compliant assessment. Do not invent an edge or a risk to pass validation. Many exposures, shared nodes and cycles are allowed. There is no forced pairing and no numerical cancellation. Absence of understanding is an epistemic risk. Investigating it is an action whose uncertain adverse consequences are risks. Those records do not satisfy the original balancing requirement. The original gap stays visible until a genuine contextual balancing relationship is grounded. Do not recursively create meta-risks. Structural completeness is distinct from evidence quality and severity.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "stated",
+          "evidence": [
+            "ellensuly-risk-coherence-design:design-work/risk-coherence-iomr/design-basis.md#Owner-confirmed balancing decision"
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "decision-candidate-is-not-authority",
+        "type": "Decision",
+        "name": "A candidate is not authority to act",
+        "description": "An authorised consumer may submit a candidate with traceable grounds, one contextual identity, and a tentative status until a decision-maker assesses it. The engine does not invent probabilities. Authority is checked before derivation and disclosure, and a denial does not reveal whether a source or destination exists. Submission is not permission to publish an organisational risk or to carry out a treatment. A disagreement alone is not a risk. The current single-user runtime is not an organisational access model.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "stated",
+          "evidence": [
+            "ellensuly-risk-coherence-design:design-work/risk-coherence-iomr/design-basis.md#Candidate submission boundary"
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "model-contextual-decision-graph",
+        "type": "Model",
+        "name": "Record and inspect a decision graph",
+        "description": "The decision-maker records a decision context, canonical risks, contextual exposures, actions and directed relationships. Ellens\u00faly stores them as separate objects and returns the graph.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "evidence": [
+            "ellensuly-risk-coherence-design:design-work/risk-coherence-iomr/design-basis.md#Contextual decision graph"
+          ],
+          "inference": "Interaction that produces the parent outcome. Participants follow the decision-maker or an authorised consumer, and Ellens\u00faly does not decide for them."
+        },
+        "interaction": [
+          "human-system"
+        ]
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "serves",
+        "from": "model-contextual-decision-graph",
+        "to": "outcome-inspectable-decision-graph",
+        "rationale": "This interaction is what produces the observable outcome."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "involves",
+        "from": "model-contextual-decision-graph",
+        "to": "actor-decision-maker",
+        "rationale": "This participant takes part in the interaction."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "involves",
+        "from": "model-contextual-decision-graph",
+        "to": "system-ellensuly",
+        "rationale": "This participant takes part in the interaction."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "model-compare-landscapes",
+        "type": "Model",
+        "name": "Compare action landscapes",
+        "description": "The decision-maker asks for the landscapes of alternative actions on one exposure. Ellens\u00faly returns consequences, structural notes and assessment lenses, and does not select an action.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "evidence": [
+            "ellensuly-risk-coherence-design:design-work/risk-coherence-iomr/design-basis.md#Distinct assessment lenses"
+          ],
+          "inference": "Interaction that produces the parent outcome. Participants follow the decision-maker or an authorised consumer, and Ellens\u00faly does not decide for them."
+        },
+        "interaction": [
+          "human-system"
+        ]
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "serves",
+        "from": "model-compare-landscapes",
+        "to": "outcome-landscape-comparison",
+        "rationale": "This interaction is what produces the observable outcome."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "involves",
+        "from": "model-compare-landscapes",
+        "to": "actor-decision-maker",
+        "rationale": "This participant takes part in the interaction."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "involves",
+        "from": "model-compare-landscapes",
+        "to": "system-ellensuly",
+        "rationale": "This participant takes part in the interaction."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "model-record-balancing-completeness",
+        "type": "Model",
+        "name": "Record balancing completeness",
+        "description": "The decision-maker records balancing exposures that a response makes relevant, or leaves the gap empty. Ellens\u00faly reports completeness apart from the assessment axes and does not invent a missing balance.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "evidence": [
+            "ellensuly-risk-coherence-design:design-work/risk-coherence-iomr/design-basis.md#Genuine balancing completeness"
+          ],
+          "inference": "Interaction that produces the parent outcome. Participants follow the decision-maker or an authorised consumer, and Ellens\u00faly does not decide for them."
+        },
+        "interaction": [
+          "human-system"
+        ]
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "serves",
+        "from": "model-record-balancing-completeness",
+        "to": "outcome-explicit-completeness",
+        "rationale": "This interaction is what produces the observable outcome."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "involves",
+        "from": "model-record-balancing-completeness",
+        "to": "actor-decision-maker",
+        "rationale": "This participant takes part in the interaction."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "involves",
+        "from": "model-record-balancing-completeness",
+        "to": "system-ellensuly",
+        "rationale": "This participant takes part in the interaction."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "model-record-epistemic-gap",
+        "type": "Model",
+        "name": "Record an epistemic gap",
+        "description": "The decision-maker records an epistemic exposure and, where they investigate, the action and its uncertain adverse consequences. Ellens\u00faly leaves the original gap unchanged until a genuine balancing relation is recorded, and it creates no further risk by itself.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "evidence": [
+            "ellensuly-risk-coherence-design:design-work/risk-coherence-iomr/design-basis.md#Epistemic incompleteness"
+          ],
+          "inference": "Interaction that produces the parent outcome. Participants follow the decision-maker or an authorised consumer, and Ellens\u00faly does not decide for them."
+        },
+        "interaction": [
+          "human-system"
+        ]
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "serves",
+        "from": "model-record-epistemic-gap",
+        "to": "outcome-visible-balancing-gap",
+        "rationale": "This interaction is what produces the observable outcome."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "involves",
+        "from": "model-record-epistemic-gap",
+        "to": "actor-decision-maker",
+        "rationale": "This participant takes part in the interaction."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "involves",
+        "from": "model-record-epistemic-gap",
+        "to": "system-ellensuly",
+        "rationale": "This participant takes part in the interaction."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "model-submit-candidate",
+        "type": "Model",
+        "name": "Submit a tentative candidate",
+        "description": "An authorised consumer submits or revises a tentative exposure candidate with context and grounds. Ellens\u00faly checks authority before it derives or discloses anything, stores one identity, and leaves assessment and any treatment to the decision-maker.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "evidence": [
+            "ellensuly-risk-coherence-design:design-work/risk-coherence-iomr/design-basis.md#Candidate submission boundary"
+          ],
+          "inference": "Interaction that produces the parent outcome. Participants follow the decision-maker or an authorised consumer, and Ellens\u00faly does not decide for them."
+        },
+        "interaction": [
+          "system-system"
+        ]
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "serves",
+        "from": "model-submit-candidate",
+        "to": "outcome-tentative-candidate",
+        "rationale": "This interaction is what produces the observable outcome."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "involves",
+        "from": "model-submit-candidate",
+        "to": "system-authorised-consumer",
+        "rationale": "This participant takes part in the interaction."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "involves",
+        "from": "model-submit-candidate",
+        "to": "system-ellensuly",
+        "rationale": "This participant takes part in the interaction."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-canonical-risk-has-no-probability",
+        "type": "Requirement",
+        "name": "Canonical risk has no probability",
+        "description": "Ellens\u00faly SHALL keep likelihood, impact and the other assessment axes on a contextual exposure, not on the canonical risk.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "derived",
+          "evidence": [
+            "ellensuly-risk-coherence-design:design-work/risk-coherence-iomr/design-basis.md#Existing distinctions"
+          ],
+          "acceptance": "Create one canonical risk and two exposures of it in one graph with different likelihoods. The risk has no likelihood. Each exposure keeps its own."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-canonical-risk-has-no-probability",
+        "to": "model-contextual-decision-graph",
+        "rationale": "This constraint governs that interaction and is the check for its outcome."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-action-is-first-class",
+        "type": "Requirement",
+        "name": "Action is a first-class object",
+        "description": "Ellens\u00faly SHALL record an action as its own object, with a treatment category and a decision status, rather than as a comment on an edge.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "derived",
+          "evidence": [
+            "ellensuly-risk-coherence-design:design-work/risk-coherence-iomr/design-basis.md#Existing distinctions"
+          ],
+          "acceptance": "An action can be created, read and linked from an exposure, and it remains addressable when that exposure has several alternative actions."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-action-is-first-class",
+        "to": "model-contextual-decision-graph",
+        "rationale": "This constraint governs that interaction and is the check for its outcome."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-precise-effect-verbs",
+        "type": "Requirement",
+        "name": "Precise effect, not a verdict",
+        "description": "Ellens\u00faly SHALL record how an action bears on an exposure with a precise directed verb, and SHALL treat a counter-risk as an exposure that an action makes relevant rather than as a verdict that the action is wrong.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "derived",
+          "evidence": [
+            "ellensuly-risk-coherence-design:design-work/risk-coherence-iomr/design-basis.md#Existing distinctions"
+          ],
+          "acceptance": "An action that increases one exposure and decreases another stores those two relations. Neither relation is stored as a judgement that the action is wrong."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-precise-effect-verbs",
+        "to": "model-contextual-decision-graph",
+        "rationale": "This constraint governs that interaction and is the check for its outcome."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-share-and-recurrence-stay-distinct",
+        "type": "Requirement",
+        "name": "Sharing is not recurrence",
+        "description": "Ellens\u00faly SHALL allow several branches to reach one exposure, and SHALL allow one canonical risk to appear as several exposures, without collapsing either choice into the other.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "derived",
+          "evidence": [
+            "ellensuly-risk-coherence-design:design-work/risk-coherence-iomr/design-basis.md#Existing distinctions"
+          ],
+          "acceptance": "A graph can contain one exposure with two incoming action paths and, separately, two exposures of one canonical risk with different assessments. Both shapes remain visible."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-share-and-recurrence-stay-distinct",
+        "to": "model-contextual-decision-graph",
+        "rationale": "This constraint governs that interaction and is the check for its outcome."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-axes-stay-distinct",
+        "type": "Requirement",
+        "name": "Assessment axes stay distinct",
+        "description": "Ellens\u00faly SHALL keep confidence distinct from likelihood, and proximity distinct from velocity, and SHALL present likelihood times impact as an ordinal prioritisation lens rather than a ratio.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "derived",
+          "evidence": [
+            "ellensuly-risk-coherence-design:design-work/risk-coherence-iomr/design-basis.md#Existing distinctions"
+          ],
+          "acceptance": "An exposure with low confidence does not thereby have high likelihood. A score carries the ordinal caveat. Profile uncertainty is the explicit reverse of confidence."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-axes-stay-distinct",
+        "to": "model-compare-landscapes",
+        "rationale": "This constraint governs that interaction and is the check for its outcome."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-impact-uses-the-maximum",
+        "type": "Requirement",
+        "name": "Impact uses the maximum dimension",
+        "description": "Ellens\u00faly SHALL derive an omitted overall impact as the maximum of the stated dimensions, not as their average.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "derived",
+          "evidence": [
+            "ellensuly-risk-coherence-design:design-work/risk-coherence-iomr/design-basis.md#Existing distinctions"
+          ],
+          "acceptance": "An exposure with safety 5 and financial 1 has overall impact 5."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-impact-uses-the-maximum",
+        "to": "model-compare-landscapes",
+        "rationale": "This constraint governs that interaction and is the check for its outcome."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-no-engine-winner",
+        "type": "Requirement",
+        "name": "No engine-selected winner",
+        "description": "Ellens\u00faly SHALL compare alternative actions by the landscapes they open and SHALL NOT declare a winning action or sum ordinal scores along a branch.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "derived",
+          "evidence": [
+            "ellensuly-risk-coherence-design:design-work/risk-coherence-iomr/design-basis.md#Distinct assessment lenses"
+          ],
+          "acceptance": "A comparison of two alternatives returns both landscapes, no selected winner and no summed ordinal score."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-no-engine-winner",
+        "to": "model-compare-landscapes",
+        "rationale": "This constraint governs that interaction and is the check for its outcome."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-structure-is-not-severity",
+        "type": "Requirement",
+        "name": "Structure is not severity",
+        "description": "Ellens\u00faly SHALL label reachability, convergence, cycles and centrality as structure, and SHALL NOT combine them into a severity or a single risk score.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "derived",
+          "evidence": [
+            "ellensuly-risk-coherence-design:design-work/risk-coherence-iomr/design-basis.md#Distinct assessment lenses"
+          ],
+          "acceptance": "A highly connected exposure can keep a low impact. The analysis does not rewrite that impact from the connectivity."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-structure-is-not-severity",
+        "to": "model-compare-landscapes",
+        "rationale": "This constraint governs that interaction and is the check for its outcome."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-landscape-stops-at-the-decided-exposure",
+        "type": "Requirement",
+        "name": "A landscape stops at the decided exposure",
+        "description": "Ellens\u00faly SHALL NOT continue an action's landscape back out through the exposure that action answers. An effect on that exposure is reported separately.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "derived",
+          "evidence": [
+            "ellensuly-risk-coherence-design:design-work/risk-coherence-iomr/design-basis.md#Distinct assessment lenses"
+          ],
+          "acceptance": "An action that decreases the focal exposure does not pull the consequences of sibling alternatives into its own landscape."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-landscape-stops-at-the-decided-exposure",
+        "to": "model-compare-landscapes",
+        "rationale": "This constraint governs that interaction and is the check for its outcome."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-at-least-one-genuine-balance",
+        "type": "Requirement",
+        "name": "At least one genuine balance",
+        "description": "Ellens\u00faly SHALL treat a contextual exposure as meeting the minimum completeness constraint only when at least one genuine balancing exposure applies to it through a meaningful response in that context.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "evidence": [
+            "ellensuly-risk-coherence-design:design-work/risk-coherence-iomr/design-basis.md#Owner-confirmed balancing decision"
+          ],
+          "inference": "Stated as a testable constraint of the owner-confirmed minimum of one genuine balancing risk. The acceptance does not close the open scope of genuine or meaningful.",
+          "acceptance": "The fixture's single genuine balance can satisfy the minimum. An exposure with no applicable balancing exposure cannot. What makes a balance genuine or a response meaningful stays open in OQ-001 and OQ-003."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-at-least-one-genuine-balance",
+        "to": "model-record-balancing-completeness",
+        "rationale": "This constraint governs that interaction and is the check for its outcome."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-zero-balances-are-incomplete",
+        "type": "Requirement",
+        "name": "Zero balances are incomplete",
+        "description": "Ellens\u00faly SHALL allow an exposure with no balancing exposure to be recorded, and SHALL mark that landscape explicitly incomplete rather than as a completed compliant assessment.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "evidence": [
+            "ellensuly-risk-coherence-design:design-work/risk-coherence-iomr/design-basis.md#Owner-confirmed balancing decision"
+          ],
+          "inference": "The owner said an unbalanced risk may be recorded when it is explicitly incomplete, and that this is never a compliant completed assessment.",
+          "acceptance": "The zero-balance fixture is stored and reported incomplete. It is not rejected for being empty, and it is not reported complete."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-zero-balances-are-incomplete",
+        "to": "model-record-balancing-completeness",
+        "rationale": "This constraint governs that interaction and is the check for its outcome."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-no-manufactured-balance",
+        "type": "Requirement",
+        "name": "No manufactured balance",
+        "description": "Ellens\u00faly SHALL NOT invent a risk, a link, a self-link or a numerical cancellation in order to satisfy completeness, and SHALL NOT treat a dummy pair or a forced pairing as a genuine balance.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "evidence": [
+            "ellensuly-risk-coherence-design:design-work/risk-coherence-iomr/design-basis.md#Owner-confirmed balancing decision"
+          ],
+          "inference": "The owner forbade inventing an edge or a risk to pass validation, and forbade forced pairing and numerical cancellation.",
+          "acceptance": "An exposure whose only link is to itself stays incomplete. Recording the exposure does not cause the engine to add a balancing exposure."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-no-manufactured-balance",
+        "to": "model-record-balancing-completeness",
+        "rationale": "This constraint governs that interaction and is the check for its outcome."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-completeness-is-its-own-status",
+        "type": "Requirement",
+        "name": "Completeness is its own status",
+        "description": "Ellens\u00faly SHALL keep completeness status distinct from likelihood, impact, confidence, evidence quality, truth and approval of a decision.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "evidence": [
+            "ellensuly-risk-coherence-design:design-work/risk-coherence-iomr/design-basis.md#Owner-confirmed balancing decision"
+          ],
+          "inference": "The owner distinguished structural completeness from evidence quality and severity. This requirement checks that those stay separate fields of meaning.",
+          "acceptance": "An incomplete exposure can have low severity, and a complete one can have high severity. Changing likelihood does not change completeness."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-completeness-is-its-own-status",
+        "to": "model-record-balancing-completeness",
+        "rationale": "This constraint governs that interaction and is the check for its outcome."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-sharing-is-not-completeness",
+        "type": "Requirement",
+        "name": "Sharing or a cycle is not completeness",
+        "description": "Ellens\u00faly SHALL allow many exposures, shared nodes and cycles in one landscape, and SHALL NOT treat a shared node or a cycle as proof that the completeness constraint is met.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "evidence": [
+            "ellensuly-risk-coherence-design:design-work/risk-coherence-iomr/design-basis.md#Owner-confirmed balancing decision"
+          ],
+          "inference": "The owner allowed many exposures, shared nodes and cycles, and rejected manufactured pairs. A cycle is therefore not taken as a substitute for a genuine balance.",
+          "acceptance": "The shared and cyclic fixture is stored. An exposure in it that still has no applicable balancing exposure stays incomplete."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-sharing-is-not-completeness",
+        "to": "model-record-balancing-completeness",
+        "rationale": "This constraint governs that interaction and is the check for its outcome."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-epistemic-exposure-is-recordable",
+        "type": "Requirement",
+        "name": "Epistemic exposure is recordable",
+        "description": "Ellens\u00faly SHALL allow insufficient understanding of a landscape to be recorded as an epistemic exposure, distinct from the exposure whose balance is missing.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "evidence": [
+            "ellensuly-risk-coherence-design:design-work/risk-coherence-iomr/design-basis.md#Owner-confirmed balancing decision"
+          ],
+          "inference": "The owner said absence of understanding is itself an epistemic risk. Recording it as its own exposure keeps it from replacing the original exposure.",
+          "acceptance": "The fixture can show the original exposure and a separate epistemic exposure at the same time."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-epistemic-exposure-is-recordable",
+        "to": "model-record-epistemic-gap",
+        "rationale": "This constraint governs that interaction and is the check for its outcome."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-investigation-cost-is-a-consequence",
+        "type": "Requirement",
+        "name": "Investigation cost is a consequence",
+        "description": "Ellens\u00faly SHALL record an investigation as an action and its uncertain adverse consequences as exposures. The effort itself is not the risk.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "evidence": [
+            "ellensuly-risk-coherence-design:design-work/risk-coherence-iomr/design-basis.md#Owner-confirmed balancing decision"
+          ],
+          "inference": "The owner distinguished the effort, which is an action, from the uncertain adverse consequence, which is the risk. Pertinence of investigating stays open.",
+          "acceptance": "An investigation action links to a delay or opportunity-cost exposure. The action is not stored as that exposure. The requirement does not decide whether the investigation is pertinent."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-investigation-cost-is-a-consequence",
+        "to": "model-record-epistemic-gap",
+        "rationale": "This constraint governs that interaction and is the check for its outcome."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-epistemic-records-do-not-close-the-gap",
+        "type": "Requirement",
+        "name": "Epistemic records do not close the gap",
+        "description": "Ellens\u00faly SHALL NOT treat an epistemic exposure, or a risk of investigating, as satisfying the original exposure's balancing requirement.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "evidence": [
+            "ellensuly-risk-coherence-design:design-work/risk-coherence-iomr/design-basis.md#Owner-confirmed balancing decision"
+          ],
+          "inference": "The owner said the epistemic risk and the cost of investigation do not establish that the original balancing requirement is satisfied.",
+          "acceptance": "After those records exist, the original exposure remains incomplete until a genuine applicable balancing relation is added."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-epistemic-records-do-not-close-the-gap",
+        "to": "model-record-epistemic-gap",
+        "rationale": "This constraint governs that interaction and is the check for its outcome."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-no-automatic-meta-risks",
+        "type": "Requirement",
+        "name": "No automatic meta-risks",
+        "description": "Ellens\u00faly SHALL NOT automatically create further risks about missing risks in order to fill a completeness gap.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "evidence": [
+            "ellensuly-risk-coherence-design:design-work/risk-coherence-iomr/design-basis.md#Owner-confirmed balancing decision"
+          ],
+          "inference": "The owner said not to recursively create endless meta-risks. The engine therefore does not mint the next one when a gap remains.",
+          "acceptance": "Recording one epistemic exposure does not cause another epistemic exposure to appear."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-no-automatic-meta-risks",
+        "to": "model-record-epistemic-gap",
+        "rationale": "This constraint governs that interaction and is the check for its outcome."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-one-candidate-identity",
+        "type": "Requirement",
+        "name": "One identity for a repeated candidate",
+        "description": "Ellens\u00faly SHALL keep one contextual identity for a repeated candidate with the same grounds, and SHALL apply revised grounds to that identity rather than create a second exposure.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "evidence": [
+            "ellensuly-risk-coherence-design:design-work/risk-coherence-iomr/design-basis.md#Candidate submission boundary"
+          ],
+          "inference": "Issue #8 requires idempotency and a stable contextual identity, including an update when the grounds change. The acceptance is the smallest check of that rule.",
+          "acceptance": "The fixture submits the same candidate twice and still has one identity, then revises the grounds and still has one identity carrying the new grounds."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-one-candidate-identity",
+        "to": "model-submit-candidate",
+        "rationale": "This constraint governs that interaction and is the check for its outcome."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-no-invented-probabilities",
+        "type": "Requirement",
+        "name": "No invented probabilities",
+        "description": "Ellens\u00faly SHALL NOT invent likelihood or impact for a candidate that arrived without them.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "evidence": [
+            "ellensuly-risk-coherence-design:design-work/risk-coherence-iomr/design-basis.md#Candidate submission boundary"
+          ],
+          "inference": "Issue #8 says the engine does not invent probabilities. Leaving the axes empty is the direct acceptance of that rule.",
+          "acceptance": "A candidate submitted with grounds and no likelihood is stored without a likelihood. Giving it an assessment is a separate act."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-no-invented-probabilities",
+        "to": "model-submit-candidate",
+        "rationale": "This constraint governs that interaction and is the check for its outcome."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-denial-discloses-nothing",
+        "type": "Requirement",
+        "name": "Denial discloses nothing",
+        "description": "Ellens\u00faly SHALL check authority before derivation or disclosure, and a refusal SHALL NOT reveal whether the destination graph, exposure or source exists.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "evidence": [
+            "ellensuly-risk-coherence-design:design-work/risk-coherence-iomr/design-basis.md#Candidate submission boundary"
+          ],
+          "inference": "Issue #8 requires the access check before derivation and disclosure, and forbids leaking whether a source or destination exists. The organisational access model that would enforce this beyond loopback is open.",
+          "acceptance": "A denied caller, and a caller who names a destination that is absent or outside authority, receive refusals that do not distinguish those cases. No candidate is stored."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-denial-discloses-nothing",
+        "to": "model-submit-candidate",
+        "rationale": "This constraint governs that interaction and is the check for its outcome."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-submission-is-not-a-treatment",
+        "type": "Requirement",
+        "name": "Submission is not a treatment",
+        "description": "Ellens\u00faly SHALL keep a submitted candidate tentative until a decision-maker assesses it, and SHALL NOT treat the submission as approval to publish the risk or to carry out an action.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "evidence": [
+            "ellensuly-risk-coherence-design:design-work/risk-coherence-iomr/design-basis.md#Candidate submission boundary"
+          ],
+          "inference": "Issue #8 separates cognition, and a candidate submission, from permission to publish or to execute a treatment.",
+          "acceptance": "After a successful submission the candidate is tentative, no action is selected or implemented, and no treatment runs."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-submission-is-not-a-treatment",
+        "to": "model-submit-candidate",
+        "rationale": "This constraint governs that interaction and is the check for its outcome."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-disagreement-is-not-a-risk",
+        "type": "Requirement",
+        "name": "Disagreement is not itself a risk",
+        "description": "Ellens\u00faly SHALL NOT accept a candidate whose only ground is that two accounts differ. A candidate needs a material plausible exposure, a context and grounds.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "evidence": [
+            "ellensuly-risk-coherence-design:design-work/risk-coherence-iomr/design-basis.md#Candidate submission boundary"
+          ],
+          "inference": "Issue #8 says not every disagreement is a risk. The engine can refuse a submission that has no exposure without deciding whether an investigation is pertinent.",
+          "acceptance": "A submission that cites only a disagreement, with no exposure and no context, is refused and stores nothing."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-disagreement-is-not-a-risk",
+        "to": "model-submit-candidate",
+        "rationale": "This constraint governs that interaction and is the check for its outcome."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "delivers",
+        "from": "outcome-inspectable-decision-graph",
+        "to": "intent-contextual-decision-graph",
+        "rationale": "This outcome is the observable fulfilment of that refinement."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "delivers",
+        "from": "outcome-landscape-comparison",
+        "to": "intent-distinct-assessment-lenses",
+        "rationale": "This outcome is the observable fulfilment of that refinement."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "delivers",
+        "from": "outcome-explicit-completeness",
+        "to": "intent-genuine-balancing-completeness",
+        "rationale": "This outcome is the observable fulfilment of that refinement."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "delivers",
+        "from": "outcome-visible-balancing-gap",
+        "to": "intent-epistemic-incompleteness",
+        "rationale": "This outcome is the observable fulfilment of that refinement."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "delivers",
+        "from": "outcome-tentative-candidate",
+        "to": "intent-authorised-candidate-submission",
+        "rationale": "This outcome is the observable fulfilment of that refinement."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "constrains",
+        "from": "decision-genuine-balancing-minimum",
+        "to": "model-record-balancing-completeness",
+        "rationale": "The owner-stated decision constrains this record and does not by itself approve the model."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "constrains",
+        "from": "decision-genuine-balancing-minimum",
+        "to": "requirement-at-least-one-genuine-balance",
+        "rationale": "The owner-stated decision constrains this record and does not by itself approve the model."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "constrains",
+        "from": "decision-genuine-balancing-minimum",
+        "to": "requirement-zero-balances-are-incomplete",
+        "rationale": "The owner-stated decision constrains this record and does not by itself approve the model."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "constrains",
+        "from": "decision-genuine-balancing-minimum",
+        "to": "requirement-no-manufactured-balance",
+        "rationale": "The owner-stated decision constrains this record and does not by itself approve the model."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "constrains",
+        "from": "decision-genuine-balancing-minimum",
+        "to": "requirement-epistemic-records-do-not-close-the-gap",
+        "rationale": "The owner-stated decision constrains this record and does not by itself approve the model."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "constrains",
+        "from": "decision-candidate-is-not-authority",
+        "to": "model-submit-candidate",
+        "rationale": "The owner-stated decision constrains this record and does not by itself approve the model."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "constrains",
+        "from": "decision-candidate-is-not-authority",
+        "to": "requirement-submission-is-not-a-treatment",
+        "rationale": "The owner-stated decision constrains this record and does not by itself approve the model."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "constrains",
+        "from": "decision-candidate-is-not-authority",
+        "to": "requirement-denial-discloses-nothing",
+        "rationale": "The owner-stated decision constrains this record and does not by itself approve the model."
+      }
+    },
+    {
+      "op": "add_question",
+      "question": {
+        "ID": "OQ-001",
+        "Question": "Which responses and contexts make a balancing exposure applicable, and is that relation derived from alternative decision paths or stated as its own relationship?",
+        "Context": "The minimum is one genuine applicable balance. The model does not choose a new edge type or treat every action path as sufficient.",
+        "Raised by": "initial modelling tranche",
+        "Date raised": "2026-12-07",
+        "Status": "open",
+        "Risk Level": "High",
+        "Owner": "product owner",
+        "Blocks": "requirement-at-least-one-genuine-balance",
+        "Resolution": "unresolved",
+        "Evidence": "ellensuly-risk-coherence-design:design-work/risk-coherence-iomr/design-basis.md#Owner-confirmed balancing decision"
+      }
+    },
+    {
+      "op": "add_question",
+      "question": {
+        "ID": "OQ-002",
+        "Question": "How should an epistemic exposure be represented so the original gap stays visible without automatic recursive meta-risks?",
+        "Context": "The model forbids automatic further risks and keeps the original gap open. It does not choose the stored shape beyond a distinct exposure.",
+        "Raised by": "initial modelling tranche",
+        "Date raised": "2026-12-07",
+        "Status": "open",
+        "Risk Level": "High",
+        "Owner": "product owner",
+        "Blocks": "requirement-no-automatic-meta-risks",
+        "Resolution": "unresolved",
+        "Evidence": "ellensuly-risk-coherence-design:design-work/risk-coherence-iomr/design-basis.md#Epistemic incompleteness"
+      }
+    },
+    {
+      "op": "add_question",
+      "question": {
+        "ID": "OQ-003",
+        "Question": "What grounds are the minimum for a balancing relation to count as genuine rather than a placeholder?",
+        "Context": "Self-links, dummy pairs and numerical cancellation are excluded. A positive test of sufficient grounds is not yet stated.",
+        "Raised by": "initial modelling tranche",
+        "Date raised": "2026-12-07",
+        "Status": "open",
+        "Risk Level": "High",
+        "Owner": "product owner",
+        "Blocks": "requirement-no-manufactured-balance",
+        "Resolution": "unresolved",
+        "Evidence": "ellensuly-risk-coherence-design:design-work/risk-coherence-iomr/design-basis.md#Owner-confirmed balancing decision"
+      }
+    },
+    {
+      "op": "add_question",
+      "question": {
+        "ID": "OQ-004",
+        "Question": "Who decides that further investigation is pertinent, given that Ellens\u00faly records the trade-off and does not spend the effort?",
+        "Context": "Recording an investigation's adverse consequences is in the model. Choosing to investigate, including Abigail's pertinence judgement, is not.",
+        "Raised by": "initial modelling tranche",
+        "Date raised": "2026-12-07",
+        "Status": "open",
+        "Risk Level": "Medium",
+        "Owner": "product owner",
+        "Blocks": "requirement-investigation-cost-is-a-consequence",
+        "Resolution": "unresolved",
+        "Evidence": "ellensuly-risk-coherence-design:design-work/risk-coherence-iomr/design-basis.md#Epistemic incompleteness"
+      }
+    },
+    {
+      "op": "add_question",
+      "question": {
+        "ID": "OQ-005",
+        "Question": "What access model has to exist before a candidate interface is reachable beyond the current loopback, single-user API?",
+        "Context": "The denial rule is a product constraint. The running server is single-user and is not claimed to enforce organisational authority.",
+        "Raised by": "initial modelling tranche",
+        "Date raised": "2026-12-07",
+        "Status": "open",
+        "Risk Level": "Medium",
+        "Owner": "product owner",
+        "Blocks": "requirement-denial-discloses-nothing",
+        "Resolution": "unresolved",
+        "Evidence": "ellensuly-risk-coherence-design:design-work/risk-coherence-iomr/design-basis.md#Candidate submission boundary"
+      }
+    }
+  ]
+}

@@ -18,10 +18,12 @@
         "description": "Enable independent consumers to develop, inspect and evaluate coherent contextual risk landscapes, including the consequences and counter-risks of alternative responses, so that decisions can be informed without obscuring uncertainty or substituting an engine judgement for the decision-maker's judgement.",
         "status": "proposed",
         "metadata": {
-          "basis": "stated",
+          "basis": "inferred",
           "evidence": [
-            "ellensuly-risk-coherence-design:design-work/risk-coherence-iomr/design-basis.md#Overarching intent"
-          ]
+            "ellensuly-risk-coherence-design:design-work/risk-coherence-iomr/design-basis.md#Overarching intent",
+            "ellensuly-review-2026-12-07:design-work/risk-coherence-iomr/review-candidates-2026-12-07.md#Candidate root"
+          ],
+          "inference": "The sentence is the candidate root under 'Candidate root intent for review' in issue #8. It was previously marked stated. The approval-readiness review is right that it has not been confirmed as an owner decision. The balancing decision remains the stated record."
         }
       }
     },
@@ -326,10 +328,12 @@
         "description": "An authorised consumer may submit a candidate with traceable grounds, one contextual identity, and a tentative status until a decision-maker assesses it. The engine does not invent probabilities. Authority is checked before derivation and disclosure, and a denial does not reveal whether a source or destination exists. Submission is not permission to publish an organisational risk or to carry out a treatment. A disagreement alone is not a risk. The current single-user runtime is not an organisational access model.",
         "status": "proposed",
         "metadata": {
-          "basis": "stated",
+          "basis": "inferred",
           "evidence": [
-            "ellensuly-risk-coherence-design:design-work/risk-coherence-iomr/design-basis.md#Candidate submission boundary"
-          ]
+            "ellensuly-risk-coherence-design:design-work/risk-coherence-iomr/design-basis.md#Candidate submission boundary",
+            "ellensuly-review-2026-12-07:design-work/risk-coherence-iomr/review-candidates-2026-12-07.md#Candidate root"
+          ],
+          "inference": "Distilled from the task bullets in issue #8, not from a separate owner confirmation. Previously marked stated. Staged as an inferred candidate until the owner confirms it. The balancing decision in issue #7 comment 7485546387 remains stated."
         }
       }
     },
@@ -832,15 +836,16 @@
         "id": "requirement-at-least-one-genuine-balance",
         "type": "Requirement",
         "name": "At least one genuine balance",
-        "description": "Ellensúly SHALL treat a contextual exposure as meeting the minimum completeness constraint only when at least one genuine balancing exposure applies to it through a meaningful response in that context.",
+        "description": "Ellensúly SHALL treat a contextual exposure as meeting the minimum completeness constraint only when at least one genuine balancing exposure applies to it. A genuine balance is a contextual adverse exposure of a plausible response, of an alternative, or of inaction, with identifiable grounds and a rationale for why it applies in that context. Automatic adjacency is not a balance. An equal-and-opposite pair is not a balance. A comparison of severity is not a balance. Where an action already makes that exposure relevant, the balance is that action-mediated consequence. Where no such path exists, an explicit relationship may carry the rationale. This requirement does not add an edge type.",
         "status": "proposed",
         "metadata": {
           "basis": "inferred",
           "evidence": [
-            "ellensuly-risk-coherence-design:design-work/risk-coherence-iomr/design-basis.md#Owner-confirmed balancing decision"
+            "ellensuly-risk-coherence-design:design-work/risk-coherence-iomr/design-basis.md#Owner-confirmed balancing decision",
+            "ellensuly-review-2026-12-07:design-work/risk-coherence-iomr/review-candidates-2026-12-07.md#Genuine balance"
           ],
-          "inference": "Stated as a testable constraint of the owner-confirmed minimum of one genuine balancing risk. The acceptance does not close the open scope of genuine or meaningful.",
-          "acceptance": "The fixture's single genuine balance can satisfy the minimum. An exposure with no applicable balancing exposure cannot. What makes a balance genuine or a response meaningful stays open in OQ-001 and OQ-003."
+          "inference": "Inferred candidate from review comment 7488604398. It is not an owner decision. OQ-001 and OQ-003 stay open.",
+          "acceptance": "The fixture's single genuine balance names the response or inaction, the adverse exposure, the grounds and the rationale, and it can satisfy the minimum. An adjacent exposure with no such rationale does not. An equal-and-opposite score does not. The fixture may use an action-mediated consequence, or an explicit relationship where no action path exists. What the owner will accept as genuine stays open in OQ-001 and OQ-003."
         }
       }
     },
@@ -860,15 +865,16 @@
         "id": "requirement-zero-balances-are-incomplete",
         "type": "Requirement",
         "name": "Zero balances are incomplete",
-        "description": "Ellensúly SHALL allow an exposure with no balancing exposure to be recorded, and SHALL mark that landscape explicitly incomplete rather than as a completed compliant assessment.",
+        "description": "Ellensúly SHALL allow an exposure with no balancing exposure to be recorded, and SHALL mark that landscape explicitly incomplete rather than as a completed compliant assessment. The incomplete mark is red. Red names that completeness result and is not a severity, a likelihood, a confidence or an approval. A later genuine balance SHALL leave the earlier incomplete result readable.",
         "status": "proposed",
         "metadata": {
           "basis": "inferred",
           "evidence": [
-            "ellensuly-risk-coherence-design:design-work/risk-coherence-iomr/design-basis.md#Owner-confirmed balancing decision"
+            "ellensuly-risk-coherence-design:design-work/risk-coherence-iomr/design-basis.md#Owner-confirmed balancing decision",
+            "ellensuly-review-2026-12-07:design-work/risk-coherence-iomr/review-candidates-2026-12-07.md#Incomplete history"
           ],
-          "inference": "The owner said an unbalanced risk may be recorded when it is explicitly incomplete, and that this is never a compliant completed assessment.",
-          "acceptance": "The zero-balance fixture is stored and reported incomplete. It is not rejected for being empty, and it is not reported complete."
+          "inference": "Inferred candidate from the review's history gap and from the owner's earlier word red for the incomplete mark. The review has not been accepted. The stated balancing decision already requires an explicit incomplete record and forbids treating that record as a completed assessment.",
+          "acceptance": "The zero-balance fixture is stored and reported red and incomplete. It is not rejected for being empty, and it is not reported complete. After a later genuine balance is recorded, the earlier incomplete result is still readable. Changing severity does not change the mark."
         }
       }
     },
@@ -1000,15 +1006,16 @@
         "id": "requirement-investigation-cost-is-a-consequence",
         "type": "Requirement",
         "name": "Investigation cost is a consequence",
-        "description": "Ellensúly SHALL record an investigation as an action and its uncertain adverse consequences as exposures. The effort itself is not the risk.",
+        "description": "Ellensúly SHALL record an investigation as an action and its uncertain adverse consequences as exposures. The effort itself is not the risk. The decision to investigate belongs to the decision-maker or an authorised consumer. Ellensúly records the trade-off and does not decide that the investigation is pertinent.",
         "status": "proposed",
         "metadata": {
           "basis": "inferred",
           "evidence": [
-            "ellensuly-risk-coherence-design:design-work/risk-coherence-iomr/design-basis.md#Owner-confirmed balancing decision"
+            "ellensuly-risk-coherence-design:design-work/risk-coherence-iomr/design-basis.md#Owner-confirmed balancing decision",
+            "ellensuly-review-2026-12-07:design-work/risk-coherence-iomr/review-candidates-2026-12-07.md#Who investigates"
           ],
-          "inference": "The owner distinguished the effort, which is an action, from the uncertain adverse consequence, which is the risk. Pertinence of investigating stays open.",
-          "acceptance": "An investigation action links to a delay or opportunity-cost exposure. The action is not stored as that exposure. The requirement does not decide whether the investigation is pertinent."
+          "inference": "Inferred candidate from review comment 7488604398. OQ-004 stays open because the owner has not accepted who decides.",
+          "acceptance": "An investigation action links to a delay or opportunity-cost exposure. The action is not stored as that exposure. The requirement does not decide whether the investigation is pertinent. No fixture result treats the engine as having chosen to investigate."
         }
       }
     },
@@ -1140,15 +1147,16 @@
         "id": "requirement-denial-discloses-nothing",
         "type": "Requirement",
         "name": "Denial discloses nothing",
-        "description": "Ellensúly SHALL check authority before derivation or disclosure, and a refusal SHALL NOT reveal whether the destination graph, exposure or source exists.",
+        "description": "Ellensúly SHALL check authority before derivation or disclosure on landscape reads, comparisons, completeness, epistemic records and candidate submission. A refusal SHALL NOT reveal whether the requested graph, exposure, source or candidate exists.",
         "status": "proposed",
         "metadata": {
           "basis": "inferred",
           "evidence": [
-            "ellensuly-risk-coherence-design:design-work/risk-coherence-iomr/design-basis.md#Candidate submission boundary"
+            "ellensuly-risk-coherence-design:design-work/risk-coherence-iomr/design-basis.md#Candidate submission boundary",
+            "ellensuly-review-2026-12-07:design-work/risk-coherence-iomr/review-candidates-2026-12-07.md#Local fixture principal"
           ],
-          "inference": "Issue #8 requires the access check before derivation and disclosure, and forbids leaking whether a source or destination exists. The organisational access model that would enforce this beyond loopback is open.",
-          "acceptance": "A denied caller, and a caller who names a destination that is absent or outside authority, receive refusals that do not distinguish those cases. No candidate is stored."
+          "inference": "Inferred candidate that the non-disclosing denial covers the landscape operations, not only submission. Not an owner decision. OQ-005 stays open for anything beyond the local fixture.",
+          "acceptance": "A caller without the fixture grant, for each of those operations, receives a refusal that does not distinguish a missing target from a forbidden one. No candidate is stored on the refused submission."
         }
       }
     },
@@ -1352,8 +1360,8 @@
       "op": "add_question",
       "question": {
         "ID": "OQ-001",
-        "Question": "Which responses and contexts make a balancing exposure applicable, and is that relation derived from alternative decision paths or stated as its own relationship?",
-        "Context": "The minimum is one genuine applicable balance. The model does not choose a new edge type or treat every action path as sufficient.",
+        "Question": "Does the owner accept the staged candidate that a genuine balance is a contextual adverse exposure of a plausible response, alternative or inaction, with grounds and a rationale, action-mediated where a path already exists, and an explicit relationship only where it does not?",
+        "Context": "Review comment 7488604398. The wording is staged on requirement-at-least-one-genuine-balance and is not an owner decision. No new edge type is proposed. The fixture may still show which form is warranted.",
         "Raised by": "initial modelling tranche",
         "Date raised": "2026-12-07",
         "Status": "open",
@@ -1361,7 +1369,7 @@
         "Owner": "product owner",
         "Blocks": "requirement-at-least-one-genuine-balance",
         "Resolution": "unresolved",
-        "Evidence": "ellensuly-risk-coherence-design:design-work/risk-coherence-iomr/design-basis.md#Owner-confirmed balancing decision"
+        "Evidence": "ellensuly-review-2026-12-07:design-work/risk-coherence-iomr/review-candidates-2026-12-07.md#Genuine balance"
       }
     },
     {
@@ -1369,7 +1377,7 @@
       "question": {
         "ID": "OQ-002",
         "Question": "How should an epistemic exposure be represented so the original gap stays visible without automatic recursive meta-risks?",
-        "Context": "The model forbids automatic further risks and keeps the original gap open. It does not choose the stored shape beyond a distinct exposure.",
+        "Context": "The representation of an epistemic exposure is still open. An inferred candidate now says the earlier incomplete result stays readable after a later genuine balance. That history sentence is not an owner decision.",
         "Raised by": "initial modelling tranche",
         "Date raised": "2026-12-07",
         "Status": "open",
@@ -1377,15 +1385,15 @@
         "Owner": "product owner",
         "Blocks": "requirement-no-automatic-meta-risks",
         "Resolution": "unresolved",
-        "Evidence": "ellensuly-risk-coherence-design:design-work/risk-coherence-iomr/design-basis.md#Epistemic incompleteness"
+        "Evidence": "ellensuly-review-2026-12-07:design-work/risk-coherence-iomr/review-candidates-2026-12-07.md#Incomplete history"
       }
     },
     {
       "op": "add_question",
       "question": {
         "ID": "OQ-003",
-        "Question": "What grounds are the minimum for a balancing relation to count as genuine rather than a placeholder?",
-        "Context": "Self-links, dummy pairs and numerical cancellation are excluded. A positive test of sufficient grounds is not yet stated.",
+        "Question": "Does the owner accept that the minimum grounds are an identifiable source and a rationale for relevance, and that adjacency, an equal-and-opposite pair and a severity comparison do not qualify?",
+        "Context": "Staged with OQ-001 as an inferred candidate from the same review. Not accepted. A manufactured or placeholder balance remains forbidden by the stated balancing decision.",
         "Raised by": "initial modelling tranche",
         "Date raised": "2026-12-07",
         "Status": "open",
@@ -1393,15 +1401,15 @@
         "Owner": "product owner",
         "Blocks": "requirement-no-manufactured-balance",
         "Resolution": "unresolved",
-        "Evidence": "ellensuly-risk-coherence-design:design-work/risk-coherence-iomr/design-basis.md#Owner-confirmed balancing decision"
+        "Evidence": "ellensuly-review-2026-12-07:design-work/risk-coherence-iomr/review-candidates-2026-12-07.md#Genuine balance"
       }
     },
     {
       "op": "add_question",
       "question": {
         "ID": "OQ-004",
-        "Question": "Who decides that further investigation is pertinent, given that Ellensúly records the trade-off and does not spend the effort?",
-        "Context": "Recording an investigation's adverse consequences is in the model. Choosing to investigate, including Abigail's pertinence judgement, is not.",
+        "Question": "Does the owner accept that the decision to investigate belongs to the decision-maker or an authorised consumer, while Ellensuly only records the trade-off?",
+        "Context": "Staged on requirement-investigation-cost-is-a-consequence from review comment 7488604398. Not accepted.",
         "Raised by": "initial modelling tranche",
         "Date raised": "2026-12-07",
         "Status": "open",
@@ -1409,23 +1417,140 @@
         "Owner": "product owner",
         "Blocks": "requirement-investigation-cost-is-a-consequence",
         "Resolution": "unresolved",
-        "Evidence": "ellensuly-risk-coherence-design:design-work/risk-coherence-iomr/design-basis.md#Epistemic incompleteness"
+        "Evidence": "ellensuly-review-2026-12-07:design-work/risk-coherence-iomr/review-candidates-2026-12-07.md#Who investigates"
       }
     },
     {
       "op": "add_question",
       "question": {
         "ID": "OQ-005",
-        "Question": "What access model has to exist before a candidate interface is reachable beyond the current loopback, single-user API?",
-        "Context": "The denial rule is a product constraint. The running server is single-user and is not claimed to enforce organisational authority.",
+        "Question": "Beyond the staged local synthetic principal, what access model has to exist before a candidate interface leaves the loopback, single-user API?",
+        "Context": "An inferred candidate limits the first fixture to one configured local principal and an explicit synthetic scope, and extends the non-disclosing denial beyond submission. Network and organisational authentication remain open.",
         "Raised by": "initial modelling tranche",
         "Date raised": "2026-12-07",
         "Status": "open",
         "Risk Level": "Medium",
         "Owner": "product owner",
-        "Blocks": "requirement-denial-discloses-nothing",
+        "Blocks": "requirement-denial-discloses-nothing, requirement-fixture-local-principal",
         "Resolution": "unresolved",
-        "Evidence": "ellensuly-risk-coherence-design:design-work/risk-coherence-iomr/design-basis.md#Candidate submission boundary"
+        "Evidence": "ellensuly-review-2026-12-07:design-work/risk-coherence-iomr/review-candidates-2026-12-07.md#Local fixture principal"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "ellensuly-review-2026-12-07",
+        "path": "design-work/risk-coherence-iomr/review-candidates-2026-12-07.md",
+        "ref": "2026-12-07-review-7488604398"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-fixture-local-principal",
+        "type": "Requirement",
+        "name": "Local fixture principal",
+        "description": "The first fixture SHALL use one configured local principal and an explicit synthetic scope. Network authentication and organisational authority are outside this fixture.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "category": "governance",
+          "acceptance": "The fixture configures one local principal and one synthetic scope. A second unconfigured caller is refused. The run does not open a network authentication service.",
+          "inference": "Inferred candidate from review comment 7488604398 for OQ-005. The owner has not accepted this principal. It does not describe production access.",
+          "evidence": [
+            "ellensuly-review-2026-12-07:design-work/risk-coherence-iomr/review-candidates-2026-12-07.md#Local fixture principal"
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-denial-discloses-nothing",
+        "to": "model-contextual-decision-graph",
+        "rationale": "Landscape reads check authority and do not disclose a forbidden or missing graph.",
+        "id": "requirement-denial-discloses-nothing-specifies-model-contextual-decision-graph"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-denial-discloses-nothing",
+        "to": "model-compare-landscapes",
+        "rationale": "Comparison checks authority before it derives or discloses a landscape.",
+        "id": "requirement-denial-discloses-nothing-specifies-model-compare-landscapes"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-denial-discloses-nothing",
+        "to": "model-record-balancing-completeness",
+        "rationale": "Completeness results are disclosed only to an authorised caller.",
+        "id": "requirement-denial-discloses-nothing-specifies-model-record-balancing-completeness"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-denial-discloses-nothing",
+        "to": "model-record-epistemic-gap",
+        "rationale": "Epistemic records are disclosed only to an authorised caller.",
+        "id": "requirement-denial-discloses-nothing-specifies-model-record-epistemic-gap"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-fixture-local-principal",
+        "to": "model-submit-candidate",
+        "rationale": "The fixture principal is the authority for a candidate submission.",
+        "id": "requirement-fixture-local-principal-specifies-model-submit-candidate"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-fixture-local-principal",
+        "to": "model-contextual-decision-graph",
+        "rationale": "The same local principal bounds who may read a landscape in the fixture.",
+        "id": "requirement-fixture-local-principal-specifies-model-contextual-decision-graph"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-fixture-local-principal",
+        "to": "model-compare-landscapes",
+        "rationale": "The same local principal bounds who may compare landscapes in the fixture.",
+        "id": "requirement-fixture-local-principal-specifies-model-compare-landscapes"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-fixture-local-principal",
+        "to": "model-record-balancing-completeness",
+        "rationale": "The same local principal bounds who may record completeness in the fixture.",
+        "id": "requirement-fixture-local-principal-specifies-model-record-balancing-completeness"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-fixture-local-principal",
+        "to": "model-record-epistemic-gap",
+        "rationale": "The same local principal bounds who may record an epistemic gap in the fixture.",
+        "id": "requirement-fixture-local-principal-specifies-model-record-epistemic-gap"
       }
     }
   ],

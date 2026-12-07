@@ -1,3 +1,13 @@
+# CURRENT NEXT TRANCHE — 7 December 2026, 22:00 UK
+PR #9: initial balancing-risk implementation DONE at 7f9beef; read build-evidence-2026-12-07.md. Next: independent behavioural/conformance review and repair, not a new conceptual redesign.
+1. Run complete backend and ledger suites; fix pre-existing npm test directory invocation in a minimal separate change, confirm actual suite runs. Reproduce reported 29 backend and 11 ledger cases. Diagnose mergeability vs latest main; preserve all work, no force push.
+2. Review actual balancing logic with independent fixtures: contextual plausible adverse consequence + grounds/rationale, unrelated adjacency and equal/opposite score negative controls; zero/one/many, shared/cycles, epistemic incompleteness, no automatic recursive risk, historical completeness and no invented probability. Verify minimum completeness is not full decision readiness; no engine winner. Test that changing severity does not change completeness; distinguish epistemic gap from investigation consequences.
+3. Verify scoped candidate idempotency/revised grounds/authority and denied-vs-absent across applicable operations, including historical/derived paths, and explicit trust boundary of legacy API. No network auth redesign or deployment. Check real persistence path where possible, disclose untested backend. Fix evidenced bugs, preserve existing behaviours.
+4. Revalidate amended proposal revision 7e816b078cdafa99f99f31bb1e39fa45b046a77481c8d683b677af9a6ba1dcbb on reviewed current SCL main 89a44c2 with claimed_basis fix. Distinguish owner direction, inferred formulation and formal approval; inspect 13 marked stated requirements for accurate attribution; no false promotion. Prepare exact approval/merge readiness, retain nonlocal auth question open.
+Push code/tests/actual observations and outstanding risks, not just review prose. Earlier first-build directions below are historical where completed.
+
+---
+
 # BUILD NEXT — extend risk engine with balancing completeness
 Status: ACTIVE BUILD AUTHORISATION — 7 December 2026.
 Owner accepted all five bounded directions and approved amended model in substance: PR #9 comment 7489586944; proposal-6373a46a043314b2872c26d7 reviewed revision 94baa5f42704ed40ea16ff2f6d41e15076c4334a4802c4453e53ec63e9e56125 (head db9f749). Record exact question resolutions via service; build now.

@@ -24,6 +24,7 @@ from app.models.taxonomy import (
     RELATIONSHIP_SEMANTICS,
 )
 from app.persistence.store import Store
+from app.services.balancing import completeness_view, path_ok
 from app.services.graph import (
     analyse,
     build_digraph,
@@ -63,10 +64,20 @@ async def bundle_for(store: Store, graph_id: str) -> GraphBundle:
             risks.append(risk)
     titles = {r.id: r.title for r in risks}
     analysis = analyse(exposures, actions, relationships, risks, graph.focal_exposure_ids)
+    marks = await store.list_balance_marks(graph_id)
+    genuine: dict[str, list[str]] = {}
+    for mark in marks:
+        cited = next((rel for rel in relationships if rel.id == mark.relationship_id), None)
+        if cited and path_ok(mark.subject_exposure_id, mark.adverse_exposure_id, cited, relationships):
+            genuine.setdefault(mark.subject_exposure_id, []).append(mark.id)
+    public = []
+    for exposure in exposures:
+        item = exposure_public(exposure, titles.get(exposure.risk_id))
+        public.append(item.model_copy(update={"completeness": completeness_view(genuine.get(exposure.id, []))}))
     return GraphBundle(
         graph=graph,
         risks=risks,
-        exposures=[exposure_public(e, titles.get(e.risk_id)) for e in exposures],
+        exposures=public,
         actions=actions,
         relationships=relationships,
         analysis=analysis,

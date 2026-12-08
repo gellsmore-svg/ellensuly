@@ -7,6 +7,7 @@ from fastapi.responses import JSONResponse
 
 from app import __version__
 from app.api.router import api_router
+from app.api.scoped import scoped_router
 from app.config import Settings, get_settings
 from app.persistence.store import MemoryStore, create_mongo_store
 from app.seed.supplier_continuity import load_demo
@@ -28,6 +29,22 @@ def _require_exposure_token(settings: Settings) -> None:
             "Refusing to listen on a non-loopback host without API_TOKEN. "
             "Bind 127.0.0.1 or set API_TOKEN."
         )
+
+
+def _same_secret(presented: str, expected: str) -> bool:
+    if not expected or not presented:
+        return False
+    raw_presented = presented.encode("utf-8")
+    raw_expected = expected.encode("utf-8")
+    if len(raw_presented) != len(raw_expected):
+        return False
+    return compare_digest(raw_presented, raw_expected)
+
+
+def _fixture_scope_granted(request: Request, settings: Settings) -> bool:
+    return _same_secret(
+        request.headers.get("x-ellensuly-principal", ""), settings.fixture_principal
+    ) and _same_secret(request.headers.get("x-ellensuly-scope", ""), settings.fixture_scope)
 
 
 def _presented_token(request: Request) -> bytes:
@@ -100,7 +117,15 @@ def create_app() -> FastAPI:
                 return JSONResponse({"detail": "unauthorized"}, status_code=401)
             return await call_next(request)
 
+    @app.middleware("http")
+    async def require_fixture_scope(request: Request, call_next):
+        if request.url.path.startswith("/api/v1/scoped"):
+            if not _fixture_scope_granted(request, settings):
+                return JSONResponse({"detail": "not_available"}, status_code=404)
+        return await call_next(request)
+
     app.include_router(api_router)
+    app.include_router(scoped_router)
 
     @app.get("/health")
     async def health():

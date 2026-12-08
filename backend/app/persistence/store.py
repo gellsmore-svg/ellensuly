@@ -15,6 +15,7 @@ from pymongo.asynchronous.database import AsyncDatabase
 
 from app.ids import new_id
 from app.models.assessment import AssessmentConfig, default_assessment_config
+from app.models.completeness import BalanceMark, Candidate, CompletenessSnapshot
 from app.models.entities import (
     Action,
     ActionCreate,
@@ -81,6 +82,14 @@ class Store(Protocol):
     async def update_relationship(self, rel_id: str, payload: RelationshipUpdate) -> Relationship | None: ...
     async def delete_relationship(self, rel_id: str) -> bool: ...
 
+    async def list_balance_marks(self, graph_id: str, subject_exposure_id: str | None = None) -> list[BalanceMark]: ...
+    async def save_balance_mark(self, mark: BalanceMark) -> BalanceMark: ...
+    async def list_snapshots(self, graph_id: str, exposure_id: str) -> list[CompletenessSnapshot]: ...
+    async def add_snapshot(self, snapshot: CompletenessSnapshot) -> CompletenessSnapshot: ...
+    async def get_candidate(self, candidate_id: str) -> Candidate | None: ...
+    async def find_candidate(self, graph_id: str, exposure_id: str, idempotency_key: str) -> Candidate | None: ...
+    async def save_candidate(self, candidate: Candidate) -> Candidate: ...
+
     async def replace_all(
         self,
         graphs: list[DecisionGraph],
@@ -100,6 +109,9 @@ class MemoryStore:
         self.exposures: dict[str, RiskExposure] = {}
         self.actions: dict[str, Action] = {}
         self.relationships: dict[str, Relationship] = {}
+        self.balance_marks: dict[str, BalanceMark] = {}
+        self.snapshots: dict[str, CompletenessSnapshot] = {}
+        self.candidates: dict[str, Candidate] = {}
         self.config = default_assessment_config()
 
     async def ensure_indexes(self) -> None:
@@ -139,6 +151,8 @@ class MemoryStore:
         self.exposures = {k: v for k, v in self.exposures.items() if v.graph_id != graph_id}
         self.actions = {k: v for k, v in self.actions.items() if v.graph_id != graph_id}
         self.relationships = {k: v for k, v in self.relationships.items() if v.graph_id != graph_id}
+        self.balance_marks = {k: v for k, v in self.balance_marks.items() if v.graph_id != graph_id}
+        self.candidates = {k: v for k, v in self.candidates.items() if v.graph_id != graph_id}
         return True
 
     async def list_risks(self) -> list[Risk]:
@@ -317,6 +331,46 @@ class MemoryStore:
         del self.relationships[rel_id]
         return True
 
+    async def list_balance_marks(self, graph_id: str, subject_exposure_id: str | None = None) -> list[BalanceMark]:
+        items = [mark for mark in self.balance_marks.values() if mark.graph_id == graph_id]
+        if subject_exposure_id:
+            items = [mark for mark in items if mark.subject_exposure_id == subject_exposure_id]
+        return [deepcopy(mark) for mark in sorted(items, key=lambda mark: mark.recorded_at)]
+
+    async def save_balance_mark(self, mark: BalanceMark) -> BalanceMark:
+        self.balance_marks[mark.id] = deepcopy(mark)
+        return deepcopy(mark)
+
+    async def list_snapshots(self, graph_id: str, exposure_id: str) -> list[CompletenessSnapshot]:
+        items = [
+            snap
+            for snap in self.snapshots.values()
+            if snap.graph_id == graph_id and snap.exposure_id == exposure_id
+        ]
+        return [deepcopy(snap) for snap in sorted(items, key=lambda snap: snap.recorded_at)]
+
+    async def add_snapshot(self, snapshot: CompletenessSnapshot) -> CompletenessSnapshot:
+        self.snapshots[snapshot.id] = deepcopy(snapshot)
+        return deepcopy(snapshot)
+
+    async def get_candidate(self, candidate_id: str) -> Candidate | None:
+        candidate = self.candidates.get(candidate_id)
+        return deepcopy(candidate) if candidate else None
+
+    async def find_candidate(self, graph_id: str, exposure_id: str, idempotency_key: str) -> Candidate | None:
+        for candidate in self.candidates.values():
+            if (
+                candidate.graph_id == graph_id
+                and candidate.contextual_exposure_id == exposure_id
+                and candidate.idempotency_key == idempotency_key
+            ):
+                return deepcopy(candidate)
+        return None
+
+    async def save_candidate(self, candidate: Candidate) -> Candidate:
+        self.candidates[candidate.id] = deepcopy(candidate)
+        return deepcopy(candidate)
+
     async def replace_all(
         self,
         graphs: list[DecisionGraph],
@@ -330,6 +384,9 @@ class MemoryStore:
         self.exposures = {e.id: e for e in exposures}
         self.actions = {a.id: a for a in actions}
         self.relationships = {r.id: r for r in relationships}
+        self.balance_marks.clear()
+        self.snapshots.clear()
+        self.candidates.clear()
 
     async def clear(self) -> None:
         self.graphs.clear()
@@ -337,6 +394,9 @@ class MemoryStore:
         self.exposures.clear()
         self.actions.clear()
         self.relationships.clear()
+        self.balance_marks.clear()
+        self.snapshots.clear()
+        self.candidates.clear()
         self.config = default_assessment_config()
 
 
@@ -351,7 +411,7 @@ def _load(cls, doc: dict):
         return None
     data = dict(doc)
     data.pop("_id", None)
-    for key in ("created_at", "modified_at"):
+    for key in ("created_at", "modified_at", "recorded_at"):
         if isinstance(data.get(key), str):
             data[key] = datetime.fromisoformat(data[key])
     return cls(**data)
@@ -365,6 +425,9 @@ class MongoStore:
         self.exposures = db["risk_exposures"]
         self.actions = db["actions"]
         self.relationships = db["relationships"]
+        self.balance_marks = db["balance_marks"]
+        self.snapshots = db["completeness_snapshots"]
+        self.candidates = db["candidates"]
         self.config_col = db["assessment_config"]
 
     async def ensure_indexes(self) -> None:
@@ -378,6 +441,12 @@ class MongoStore:
         await self.relationships.create_index("graph_id")
         await self.relationships.create_index(
             [("graph_id", ASCENDING), ("source_id", ASCENDING), ("target_id", ASCENDING)]
+        )
+        await self.balance_marks.create_index([("graph_id", ASCENDING), ("subject_exposure_id", ASCENDING)])
+        await self.snapshots.create_index([("graph_id", ASCENDING), ("exposure_id", ASCENDING)])
+        await self.candidates.create_index(
+            [("graph_id", ASCENDING), ("contextual_exposure_id", ASCENDING), ("idempotency_key", ASCENDING)],
+            unique=True,
         )
 
     async def get_config(self) -> AssessmentConfig:
@@ -423,6 +492,8 @@ class MongoStore:
         await self.exposures.delete_many({"graph_id": graph_id})
         await self.actions.delete_many({"graph_id": graph_id})
         await self.relationships.delete_many({"graph_id": graph_id})
+        await self.balance_marks.delete_many({"graph_id": graph_id})
+        await self.candidates.delete_many({"graph_id": graph_id})
         return True
 
     async def list_risks(self) -> list[Risk]:
@@ -601,6 +672,44 @@ class MongoStore:
         result = await self.relationships.delete_one({"_id": rel_id})
         return result.deleted_count == 1
 
+    async def list_balance_marks(self, graph_id: str, subject_exposure_id: str | None = None) -> list[BalanceMark]:
+        query: dict[str, Any] = {"graph_id": graph_id}
+        if subject_exposure_id:
+            query["subject_exposure_id"] = subject_exposure_id
+        cursor = self.balance_marks.find(query).sort("recorded_at", ASCENDING)
+        return [_load(BalanceMark, doc) async for doc in cursor]
+
+    async def save_balance_mark(self, mark: BalanceMark) -> BalanceMark:
+        await self.balance_marks.replace_one({"_id": mark.id}, _doc(mark), upsert=True)
+        return mark
+
+    async def list_snapshots(self, graph_id: str, exposure_id: str) -> list[CompletenessSnapshot]:
+        cursor = self.snapshots.find({"graph_id": graph_id, "exposure_id": exposure_id}).sort("recorded_at", ASCENDING)
+        return [_load(CompletenessSnapshot, doc) async for doc in cursor]
+
+    async def add_snapshot(self, snapshot: CompletenessSnapshot) -> CompletenessSnapshot:
+        await self.snapshots.insert_one(_doc(snapshot))
+        return snapshot
+
+    async def get_candidate(self, candidate_id: str) -> Candidate | None:
+        return _load(Candidate, await self.candidates.find_one({"_id": candidate_id}))
+
+    async def find_candidate(self, graph_id: str, exposure_id: str, idempotency_key: str) -> Candidate | None:
+        return _load(
+            Candidate,
+            await self.candidates.find_one(
+                {
+                    "graph_id": graph_id,
+                    "contextual_exposure_id": exposure_id,
+                    "idempotency_key": idempotency_key,
+                }
+            ),
+        )
+
+    async def save_candidate(self, candidate: Candidate) -> Candidate:
+        await self.candidates.replace_one({"_id": candidate.id}, _doc(candidate), upsert=True)
+        return candidate
+
     async def replace_all(
         self,
         graphs: list[DecisionGraph],
@@ -620,6 +729,9 @@ class MongoStore:
             await self.actions.insert_many([_doc(a) for a in actions])
         if relationships:
             await self.relationships.insert_many([_doc(r) for r in relationships])
+        await self.balance_marks.delete_many({})
+        await self.snapshots.delete_many({})
+        await self.candidates.delete_many({})
 
     async def clear(self) -> None:
         await self.graphs.delete_many({})
@@ -627,6 +739,9 @@ class MongoStore:
         await self.exposures.delete_many({})
         await self.actions.delete_many({})
         await self.relationships.delete_many({})
+        await self.balance_marks.delete_many({})
+        await self.snapshots.delete_many({})
+        await self.candidates.delete_many({})
 
 
 async def create_mongo_store(uri: str, db_name: str) -> tuple[AsyncMongoClient, MongoStore]:

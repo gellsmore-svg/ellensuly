@@ -13,6 +13,7 @@ from app.models.assessment import (
     exposure_score,
     uncertainty_from_confidence,
 )
+from app.models.completeness import CompletenessView
 
 
 def utcnow() -> datetime:
@@ -99,6 +100,7 @@ class RiskExposure(BaseModel):
     evidence: str = ""
     owner: str = ""
     status: str = "open"
+    epistemic: bool = False
     created_at: datetime = Field(default_factory=utcnow)
     modified_at: datetime = Field(default_factory=utcnow)
 
@@ -130,6 +132,7 @@ class RiskExposureCreate(BaseModel):
     evidence: str = ""
     owner: str = ""
     status: str = "open"
+    epistemic: bool = False
     as_focal: bool = False
 
 
@@ -147,6 +150,7 @@ class RiskExposureUpdate(BaseModel):
     evidence: str | None = None
     owner: str | None = None
     status: str | None = None
+    epistemic: bool | None = None
 
 
 class Action(BaseModel):
@@ -259,11 +263,13 @@ class ExposurePublic(BaseModel):
     evidence: str
     owner: str
     status: str
+    epistemic: bool = False
     created_at: datetime
     modified_at: datetime
     exposure: ExposureScore
     uncertainty: int | None
     risk_title: str | None = None
+    completeness: CompletenessView | None = None
 
 
 def exposure_public(exp: RiskExposure, risk_title: str | None = None) -> ExposurePublic:
@@ -289,6 +295,7 @@ class GraphBundle(BaseModel):
             "A counter-risk is part of the landscape a decision creates, not a verdict that the action is wrong.",
             "Graph metrics describe structure, not severity.",
             "Low confidence is not high likelihood.",
+            "A red completeness mark is not likelihood, impact, confidence, severity, or approval.",
         ]
     )
 

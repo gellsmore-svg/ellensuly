@@ -1,3 +1,9 @@
+# OWNER DIRECTION — frontier-first model execution (8 December 2026)
+
+Use frontier models for any model-dependent evaluation in this development programme. In Claude/Opus 5.5 sessions, use Opus 5.5 directly for substantive reasoning, not local LLaMA/Gemma/Ollama. Local models are optional future compatibility experiments, never the default or automatic fallback. Capture actual model identity, inputs, outputs and independent evaluation; distinguish coding-agent work, deterministic tests and genuine cognitive execution. No separate paid API, credentials transfer or new mandatory provider without explicit authority. If frontier execution is unavailable, report the actual blocker; deterministic protocol, persistence, schema and boundary tests require no LLM. Preserve existing scoped development tasks.
+
+---
+
 # CURRENT NEXT TRANCHE — 7 December 2026, 22:00 UK
 PR #9: initial balancing-risk implementation DONE at 7f9beef; read build-evidence-2026-12-07.md. Next: independent behavioural/conformance review and repair, not a new conceptual redesign.
 1. Run complete backend and ledger suites; fix pre-existing npm test directory invocation in a minimal separate change, confirm actual suite runs. Reproduce reported 29 backend and 11 ledger cases. Diagnose mergeability vs latest main; preserve all work, no force push.
